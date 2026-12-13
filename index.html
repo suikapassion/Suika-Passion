@@ -275,6 +275,7 @@ var LEVELS = [
 ];
 
 var currentMember = "Feni";
+var FIREBASE_URL = "https://suika-passion-default-rtdb.asia-southeast1.firebasedatabase.app/:";
 var photoExt = "png";
 var sfxEnabled = true;
 var guideEnabled = true;
@@ -405,33 +406,42 @@ function renderMemberMenu() {
 
 function renderLeaderboard(memberName) {
   var list = document.getElementById("lb-list");
-  var data = getStorageData();
-  var entries = data.lb[memberName] || new Array();
-  list.innerHTML = "";
+  list.innerHTML = '<li class="lb-item" style="justify-content:center; color:#ffd6cc;">⏳ Memuat peringkat online...</li>';
 
-  if (entries.length === 0) {
-    var emptyLi = document.createElement("li");
-    emptyLi.className = "lb-item";
-    emptyLi.style.justifyContent = "center";
-    emptyLi.style.color = "#ffd6cc";
-    emptyLi.textContent = "Belum ada skor untuk " + memberName + ". Jadilah peringkat #1!";
-    list.appendChild(emptyLi);
-    return;
-  }
+  fetch(FIREBASE_URL + "/leaderboard/" + encodeURIComponent(memberName) + ".json")
+    .then(function(res) { return res.json(); })
+    .then(function(rawData) {
+      list.innerHTML = "";
+      var entries = [];
+      if (rawData) {
+        Object.keys(rawData).forEach(function(key) {
+          entries.push(rawData[key]);
+        });
+      }
+      entries.sort(function(a, b) { return b.score - a.score; });
 
-  entries.slice(0, 10).forEach(function(item, idx) {
-    var li = document.createElement("li");
-    li.className = "lb-item" + (idx === 0 ? " top1" : "");
-    var medal = idx === 0 ? "🥇" : idx === 1 ? "🥈" : idx === 2 ? "🥉" : "#" + (idx + 1);
-    var leftSpan = document.createElement("span");
-    leftSpan.textContent = medal + " " + item.name + (item.clear ? " 🏆" : "");
-    var rightStrong = document.createElement("strong");
-    rightStrong.style.color = "var(--fire-gold)";
-    rightStrong.textContent = item.score;
-    li.appendChild(leftSpan);
-    li.appendChild(rightStrong);
-    list.appendChild(li);
-  });
+      if (entries.length === 0) {
+        list.innerHTML = '<li class="lb-item" style="justify-content:center; color:#ffd6cc;">Belum ada skor online untuk ' + memberName + '. Jadilah peringkat #1!</li>';
+        return;
+      }
+
+      entries.slice(0, 10).forEach(function(item, idx) {
+        var li = document.createElement("li");
+        li.className = "lb-item" + (idx === 0 ? " top1" : "");
+        var medal = idx === 0 ? "🥇" : idx === 1 ? "🥈" : idx === 2 ? "🥉" : "#" + (idx + 1);
+        var leftSpan = document.createElement("span");
+        leftSpan.textContent = medal + " " + item.name + (item.clear ? " 🏆" : "");
+        var rightStrong = document.createElement("strong");
+        rightStrong.style.color = "var(--fire-gold)";
+        rightStrong.textContent = item.score;
+        li.appendChild(leftSpan);
+        li.appendChild(rightStrong);
+        list.appendChild(li);
+      });
+    })
+    .catch(function() {
+      list.innerHTML = '<li class="lb-item" style="justify-content:center; color:#ff9999;">Gagal memuat leaderboard online. Cek koneksi internet.</li>';
+    });
 }
 
 function preloadMemberPhotos(memberName) {
@@ -838,7 +848,11 @@ document.getElementById("btn-back-menu").addEventListener("click", function() {
 });
 
 document.getElementById("btn-submit-score").addEventListener("click", function() {
+  var btn = this;
   var playerName = document.getElementById("submit-player-name").value.trim() || "Fans " + currentMember;
+  btn.disabled = true;
+  btn.textContent = "⏳ MENGIRIM SKOR...";
+
   var data = getStorageData();
   if (!data.lb[currentMember]) data.lb[currentMember] = [];
   data.lb[currentMember].push({ name: playerName, score: score, clear: isClear });
@@ -847,17 +861,27 @@ document.getElementById("btn-submit-score").addEventListener("click", function()
   if (isClear) data.cleared[currentMember] = true;
   saveStorageData(data);
 
-  document.getElementById("gameover-modal").classList.add("hidden");
-  document.getElementById("game-view").classList.add("hidden");
-  document.getElementById("menu-view").classList.remove("hidden");
-  renderMemberMenu();
-  document.querySelector('[data-tab="tab-lb"]').click();
-  document.getElementById("lb-member-select").value = currentMember;
-  renderLeaderboard(currentMember);
-});
-
-document.getElementById("btn-play-again").addEventListener("click", function() {
-  startMemberGame(currentMember);
+  fetch(FIREBASE_URL + "/leaderboard/" + encodeURIComponent(currentMember) + ".json", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ name: playerName, score: score, clear: isClear, time: Date.now() })
+  })
+  .then(function() {
+    btn.disabled = false;
+    btn.textContent = "SIMPAN KE TOP 10 LEADERBOARD 🏆";
+    document.getElementById("gameover-modal").classList.add("hidden");
+    document.getElementById("game-view").classList.add("hidden");
+    document.getElementById("menu-view").classList.remove("hidden");
+    renderMemberMenu();
+    document.querySelector('[data-tab="tab-lb"]').click();
+    document.getElementById("lb-member-select").value = currentMember;
+    renderLeaderboard(currentMember);
+  })
+  .catch(function() {
+    btn.disabled = false;
+    btn.textContent = "SIMPAN KE TOP 10 LEADERBOARD 🏆";
+    alert("Gagal mengirim skor ke server online, coba lagi!");
+  });
 });
 
 renderMemberMenu();

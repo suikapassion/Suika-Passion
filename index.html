@@ -1,0 +1,866 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Suika Passion On Fire - JKT48 Team Passion</title>
+<style>
+  :root {
+    --fire-red: #ff1e27;
+    --fire-orange: #ff6b00;
+    --fire-gold: #ffb703;
+    --stage-dark: #090406;
+    --glass: rgba(26, 10, 14, 0.92);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; -webkit-tap-highlight-color: transparent; }
+  body {
+    font-family: 'Segoe UI', system-ui, sans-serif;
+    background: radial-gradient(circle at top, #420911 0%, var(--stage-dark) 75%);
+    color: #fff;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 12px;
+  }
+  .app-shell {
+    width: 100%; max-width: 460px;
+    background: var(--glass);
+    border: 2px solid rgba(255, 107, 0, 0.6);
+    border-radius: 24px;
+    padding: 18px;
+    box-shadow: 0 0 40px rgba(255, 30, 39, 0.45);
+  }
+  .header-banner { text-align: center; margin-bottom: 14px; }
+  .pill-tag {
+    display: inline-block;
+    background: linear-gradient(90deg, var(--fire-red), var(--fire-orange));
+    padding: 4px 14px; border-radius: 99px;
+    font-size: 10px; font-weight: 900; letter-spacing: 1.5px; text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+  h1 { font-size: 24px; font-weight: 900; color: var(--fire-gold); }
+  .nav-tabs {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px;
+    background: rgba(0, 0, 0, 0.45); padding: 5px; border-radius: 14px;
+    border: 1px solid rgba(255, 107, 0, 0.25); margin-bottom: 14px;
+  }
+  .tab-btn {
+    padding: 8px 4px; border: none; border-radius: 10px;
+    background: transparent; color: #ffd6cc;
+    font-size: 11px; font-weight: 800; cursor: pointer;
+  }
+  .tab-btn.active {
+    background: linear-gradient(135deg, var(--fire-red), var(--fire-orange));
+    color: #fff;
+  }
+  .member-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px;
+    max-height: 400px; overflow-y: auto; padding-right: 4px;
+  }
+  .member-card {
+    background: linear-gradient(160deg, rgba(255, 30, 39, 0.18), rgba(0, 0, 0, 0.6));
+    border: 1.5px solid rgba(255, 107, 0, 0.45);
+    border-radius: 16px; padding: 10px 6px;
+    text-align: center; cursor: pointer; position: relative;
+  }
+  .member-card:hover { border-color: var(--fire-gold); }
+  .member-card.cleared { border-color: var(--fire-gold); box-shadow: 0 0 12px rgba(255, 183, 3, 0.4); }
+  .crown-badge {
+    position: absolute; top: 5px; right: 5px;
+    background: var(--fire-gold); color: #000;
+    font-size: 9px; font-weight: 900; padding: 2px 5px; border-radius: 6px;
+  }
+  .avatar-wrap {
+    width: 60px; height: 60px; margin: 0 auto 6px; border-radius: 50%;
+    padding: 2px; background: linear-gradient(135deg, var(--fire-gold), var(--fire-red));
+    display: flex; align-items: center; justify-content: center; overflow: hidden;
+  }
+  .avatar-wrap img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; }
+  .avatar-fallback {
+    width: 100%; height: 100%; border-radius: 50%; background: #2b0d12;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 900; font-size: 16px; color: var(--fire-gold);
+  }
+  .member-name { font-size: 13px; font-weight: 800; color: #fff; }
+  .member-best { font-size: 10px; color: var(--fire-gold); margin-top: 2px; }
+  .panel-box {
+    background: rgba(0, 0, 0, 0.45); border: 1px solid rgba(255, 107, 0, 0.35);
+    border-radius: 16px; padding: 14px; font-size: 13px; line-height: 1.5;
+  }
+  .setting-row {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 10px 0; border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  }
+  .setting-row:last-child { border-bottom: none; }
+  select, input[type="text"] {
+    padding: 9px 12px; border-radius: 10px;
+    border: 1.5px solid rgba(255, 107, 0, 0.55);
+    background: #18080b; color: #fff; font-size: 13px; outline: none;
+  }
+  .lb-list { list-style: none; margin-top: 10px; max-height: 280px; overflow-y: auto; }
+  .lb-item {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 9px 12px; border-radius: 10px; margin-bottom: 6px;
+    background: rgba(255, 255, 255, 0.06); font-size: 13px;
+  }
+  .lb-item.top1 { background: rgba(255, 183, 3, 0.22); border: 1px solid var(--fire-gold); }
+  .btn-fire {
+    width: 100%; padding: 12px; border: none; border-radius: 14px;
+    background: linear-gradient(135deg, var(--fire-red), var(--fire-orange));
+    color: #fff; font-weight: 800; font-size: 14px; cursor: pointer;
+  }
+  .btn-ghost {
+    padding: 7px 12px; border-radius: 10px;
+    border: 1px solid rgba(255, 107, 0, 0.55);
+    background: rgba(255, 107, 0, 0.18); color: #fff;
+    font-size: 12px; font-weight: 700; cursor: pointer;
+  }
+  .game-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; gap: 6px; }
+  .stat-chip {
+    background: rgba(0, 0, 0, 0.55); border: 1px solid rgba(255, 107, 0, 0.45);
+    padding: 5px 10px; border-radius: 10px; font-size: 12px; font-weight: 800;
+  }
+  .clear-status {
+    background: linear-gradient(90deg, var(--fire-gold), var(--fire-orange));
+    color: #000; padding: 4px 10px; border-radius: 8px; font-size: 11px; font-weight: 900;
+  }
+  .canvas-wrap {
+    width: 100%; border-radius: 18px; overflow: hidden;
+    border: 2px solid var(--fire-orange);
+    background: linear-gradient(180deg, #230a0f 0%, #0e0508 100%);
+  }
+  canvas { display: block; width: 100%; height: auto; touch-action: none; cursor: crosshair; }
+  .evo-strip {
+    display: flex; justify-content: space-between; align-items: center;
+    margin-top: 10px; padding: 6px 8px; border-radius: 12px;
+    background: rgba(0, 0, 0, 0.45); border: 1px solid rgba(255, 107, 0, 0.3);
+  }
+  .evo-dot {
+    width: 24px; height: 24px; border-radius: 50%;
+    border: 1.5px solid var(--fire-orange);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 9px; font-weight: 900; overflow: hidden; background: #260c11;
+  }
+  .evo-dot img { width: 100%; height: 100%; object-fit: cover; }
+  .modal-overlay {
+    position: fixed; inset: 0; background: rgba(0, 0, 0, 0.85);
+    display: flex; justify-content: center; align-items: center; z-index: 20; padding: 16px;
+  }
+  .modal-card {
+    width: 100%; max-width: 390px;
+    background: linear-gradient(155deg, #2b0b11, #140609);
+    border: 2px solid var(--fire-gold); border-radius: 22px;
+    padding: 20px; text-align: center;
+  }
+  .hidden { display: none !important; }
+  .disclaimer { margin-top: 10px; font-size: 10px; color: rgba(255, 255, 255, 0.45); text-align: center; }
+</style>
+</head>
+<body>
+<div class="app-shell">
+  <div id="menu-view">
+    <div class="header-banner">
+      <div class="pill-tag">🔥 Passion On Fire • Suika Edition 🔥</div>
+      <h1>SUIKA TEAM PASSION</h1>
+    </div>
+
+    <div class="nav-tabs">
+      <button type="button" class="tab-btn active" data-tab="tab-play">🎮 Member</button>
+      <button type="button" class="tab-btn" data-tab="tab-lb">🏆 Top 10</button>
+      <button type="button" class="tab-btn" data-tab="tab-guide">📖 Aturan</button>
+      <button type="button" class="tab-btn" data-tab="tab-settings">⚙️ Setelan</button>
+    </div>
+
+    <div id="tab-play" class="tab-content">
+      <p style="font-size:12px; color:#ffd6cc; text-align:center; margin-bottom:10px;">Pilih Oshi Team Passion untuk memulai tantangan 10 Evolusi!</p>
+      <div class="member-grid" id="member-grid"></div>
+    </div>
+
+    <div id="tab-lb" class="tab-content hidden">
+      <div class="panel-box">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+          <span style="font-weight:800; color:var(--fire-gold);">Peringkat Oshi:</span>
+          <select id="lb-member-select"></select>
+        </div>
+        <ul class="lb-list" id="lb-list"></ul>
+      </div>
+    </div>
+
+    <div id="tab-guide" class="tab-content hidden">
+      <div class="panel-box">
+        <p style="margin-bottom:8px;"><strong style="color:var(--fire-gold);">1. Gabungkan 10 Evolusi Foto:</strong> Geser dan jatuhkan bola foto member. Dua foto level yang sama akan bergabung ke level berikutnya (Level 1 sampai Level 10).</p>
+        <p style="margin-bottom:8px;"><strong style="color:var(--fire-gold);">2. Status CLEAR dan Ledakan Level 10:</strong> Mencapai <strong>Level 10</strong> otomatis membuka status <strong>🏆 CLEAR</strong>! Jika 2 bola Level 10 bertemu, keduanya meledak (+2.000 poin) dan permainan lanjut terus untuk mengejar rekor.</p>
+        <p><strong style="color:var(--fire-gold);">3. Hadiah dan Top 10:</strong> Dapatkan gelar Oshi eksklusif dan simpan skormu ke Top 10 Leaderboard member pilihanmu.</p>
+      </div>
+    </div>
+
+    <div id="tab-settings" class="tab-content hidden">
+      <div class="panel-box">
+        <div class="setting-row">
+          <span>🔊 Efek Suara Arcade</span>
+          <input type="checkbox" id="opt-sfx" checked style="width:18px; height:18px; accent-color:var(--fire-orange);">
+        </div>
+        <div class="setting-row">
+          <span>🎯 Garis Bidik Jatuh</span>
+          <input type="checkbox" id="opt-guide" checked style="width:18px; height:18px; accent-color:var(--fire-orange);">
+        </div>
+        <div class="setting-row">
+          <span>🖼️ Ekstensi File Foto</span>
+          <select id="opt-ext">
+            <option value="png">.PNG (Lingkaran Transparan)</option>
+            <option value="jpg">.JPG (Foto Persegi)</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <p class="disclaimer">Fan-made game non-komersial Team Passion JKT48.</p>
+  </div>
+
+  <div id="game-view" class="hidden">
+    <div class="game-top">
+      <button type="button" class="btn-ghost" id="btn-back-menu">← Menu</button>
+      <div class="stat-chip" id="hud-member" style="color:var(--fire-gold);">FENI</div>
+      <div class="stat-chip">SKOR: <span id="hud-score">0</span></div>
+      <div class="stat-chip" style="display:flex; align-items:center; gap:5px;">
+        <span>NEXT:</span>
+        <div id="next-preview" style="width:20px; height:20px; border-radius:50%; overflow:hidden; border:1px solid #fff;"></div>
+      </div>
+    </div>
+
+    <div id="clear-banner" class="hidden" style="text-align:center; margin-bottom:6px;">
+      <span class="clear-status">🏆 STATUS: CLEAR! LANJUTKAN UNTUK KEJAR REKOR!</span>
+    </div>
+
+    <div class="canvas-wrap">
+      <canvas id="suika-canvas" width="380" height="500"></canvas>
+    </div>
+
+    <div class="evo-strip" id="evo-strip"></div>
+  </div>
+</div>
+
+<div id="gameover-modal" class="modal-overlay hidden">
+  <div class="modal-card">
+    <div class="pill-tag" id="modal-status-tag">GAME OVER</div>
+    <h2 id="modal-member-title" style="font-size:20px; color:var(--fire-gold); margin-bottom:4px;">Suika Feni</h2>
+    <div id="modal-final-score" style="font-size:42px; font-weight:900; line-height:1.1; margin:6px 0;">0</div>
+    <div id="modal-reward-badge" style="background:rgba(255,107,0,0.2); border:1px solid var(--fire-orange); border-radius:10px; padding:7px; font-size:12px; font-weight:800; color:#ffd6cc; margin-bottom:12px;">
+      🎁 Hadiah Gelar: Penonton Setia
+    </div>
+    <input type="text" id="submit-player-name" placeholder="Tulis namamu untuk Top 10..." maxlength="16" style="width:100%; margin-bottom:10px; text-align:center;">
+    <button type="button" class="btn-fire" id="btn-submit-score" style="margin-bottom:8px;">SIMPAN KE TOP 10 LEADERBOARD 🏆</button>
+    <button type="button" class="btn-ghost" id="btn-play-again" style="width:100%;">Main Ulang Member Ini 🔄</button>
+  </div>
+</div>
+<script>
+var MEMBERS = [
+  "Feni", "Christy", "Muthe", "Jessi", "Oniel",
+  "Lulu", "Kathrina", "Raisha", "Danella", "Daisy",
+  "Erine", "Aralie", "Levi", "Kimmy", "Ribka"
+];
+
+var LEVELS = [
+  { lv: 1, r: 19, pts: 10, color: "#ff9f1c" },
+  { lv: 2, r: 25, pts: 25, color: "#ff7b00" },
+  { lv: 3, r: 32, pts: 50, color: "#ff5400" },
+  { lv: 4, r: 39, pts: 90, color: "#ff2a2a" },
+  { lv: 5, r: 47, pts: 150, color: "#e01e37" },
+  { lv: 6, r: 56, pts: 240, color: "#c71f37" },
+  { lv: 7, r: 66, pts: 360, color: "#da1e37" },
+  { lv: 8, r: 76, pts: 520, color: "#ff4d00" },
+  { lv: 9, r: 87, pts: 750, color: "#ff9e00" },
+  { lv: 10, r: 99, pts: 1200, color: "#ffd000" }
+];
+
+var currentMember = "Feni";
+var photoExt = "png";
+var sfxEnabled = true;
+var guideEnabled = true;
+var levelImages = new Array();
+
+var canvas = document.getElementById("suika-canvas");
+var ctx = canvas.getContext("2d");
+var DANGER_Y = 108;
+var dropCountdown = 240;
+
+var balls = new Array();
+var particles = new Array();
+var floatingTexts = new Array();
+var score = 0;
+var isClear = false;
+var isGameOver = false;
+var dropX = canvas.width / 2;
+var currentDropLv = 0;
+var nextDropLv = 1;
+var canDrop = true;
+var dangerTimer = 0;
+var animFrameId = null;
+var audioCtx = null;
+
+function playTone(freq, type, dur) {
+  if (!sfxEnabled) return;
+  try {
+    if (!audioCtx) {
+      var AC = window.AudioContext || window.webkitAudioContext;
+      if (AC) audioCtx = new AC();
+    }
+    if (!audioCtx) return;
+    if (audioCtx.state === "suspended") audioCtx.resume();
+    var osc = audioCtx.createOscillator();
+    var gain = audioCtx.createGain();
+    osc.type = type;
+    osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+    gain.gain.setValueAtTime(0.14, audioCtx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur);
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    osc.start();
+    osc.stop(audioCtx.currentTime + dur);
+  } catch (e) {}
+}
+
+function getStorageData() {
+  try {
+    var raw = localStorage.getItem("suika_passion_data");
+    if (raw) return JSON.parse(raw);
+  } catch (e) {}
+  return { lb: {}, cleared: {} };
+}
+
+function saveStorageData(data) {
+  try {
+    localStorage.setItem("suika_passion_data", JSON.stringify(data));
+  } catch (e) {}
+}
+
+function renderMemberMenu() {
+  var grid = document.getElementById("member-grid");
+  var select = document.getElementById("lb-member-select");
+  var data = getStorageData();
+  grid.innerHTML = "";
+  select.innerHTML = "";
+
+  MEMBERS.forEach(function(name) {
+    var slug = name.toLowerCase();
+    var memberLb = data.lb[name] || new Array();
+    var best = memberLb.length > 0 ? memberLb[0].score : 0;
+    var cleared = !!data.cleared[name];
+
+    var card = document.createElement("div");
+    card.className = "member-card" + (cleared ? " cleared" : "");
+
+    if (cleared) {
+      var badge = document.createElement("span");
+      badge.className = "crown-badge";
+      badge.textContent = "🏆 CLEAR";
+      card.appendChild(badge);
+    }
+
+    var wrap = document.createElement("div");
+    wrap.className = "avatar-wrap";
+
+    var img = document.createElement("img");
+    img.src = "foto/" + slug + "/avatar.jpeg";
+    img.alt = name;
+
+    var fb = document.createElement("div");
+    fb.className = "avatar-fallback";
+    fb.style.display = "none";
+    fb.textContent = name.slice(0, 2).toUpperCase();
+
+    img.onerror = function() {
+      img.style.display = "none";
+      fb.style.display = "flex";
+    };
+
+    wrap.appendChild(img);
+    wrap.appendChild(fb);
+    card.appendChild(wrap);
+
+    var mName = document.createElement("div");
+    mName.className = "member-name";
+    mName.textContent = name;
+    card.appendChild(mName);
+
+    var mBest = document.createElement("div");
+    mBest.className = "member-best";
+    mBest.textContent = "Best: " + best;
+    card.appendChild(mBest);
+
+    card.addEventListener("click", function() {
+      startMemberGame(name);
+    });
+    grid.appendChild(card);
+
+    var opt = document.createElement("option");
+    opt.value = name;
+    opt.textContent = name;
+    select.appendChild(opt);
+  });
+
+  renderLeaderboard(select.value || "Feni");
+}
+
+function renderLeaderboard(memberName) {
+  var list = document.getElementById("lb-list");
+  var data = getStorageData();
+  var entries = data.lb[memberName] || new Array();
+  list.innerHTML = "";
+
+  if (entries.length === 0) {
+    var emptyLi = document.createElement("li");
+    emptyLi.className = "lb-item";
+    emptyLi.style.justifyContent = "center";
+    emptyLi.style.color = "#ffd6cc";
+    emptyLi.textContent = "Belum ada skor untuk " + memberName + ". Jadilah peringkat #1!";
+    list.appendChild(emptyLi);
+    return;
+  }
+
+  entries.slice(0, 10).forEach(function(item, idx) {
+    var li = document.createElement("li");
+    li.className = "lb-item" + (idx === 0 ? " top1" : "");
+    var medal = idx === 0 ? "🥇" : idx === 1 ? "🥈" : idx === 2 ? "🥉" : "#" + (idx + 1);
+    var leftSpan = document.createElement("span");
+    leftSpan.textContent = medal + " " + item.name + (item.clear ? " 🏆" : "");
+    var rightStrong = document.createElement("strong");
+    rightStrong.style.color = "var(--fire-gold)";
+    rightStrong.textContent = item.score;
+    li.appendChild(leftSpan);
+    li.appendChild(rightStrong);
+    list.appendChild(li);
+  });
+}
+
+function preloadMemberPhotos(memberName) {
+  var slug = memberName.toLowerCase();
+  levelImages = [];
+  var strip = document.getElementById("evo-strip");
+  strip.innerHTML = "";
+
+  for (var i = 1; i <= 10; i++) {
+    (function(levelNum) {
+      var img = new Image();
+      img.src = "foto/" + slug + "/" + levelNum + ".jpg";
+      levelImages.push(img);
+
+      var dot = document.createElement("div");
+      dot.className = "evo-dot";
+      dot.style.background = LEVELS[levelNum - 1].color;
+
+      var thumb = document.createElement("img");
+      thumb.src = "foto/" + slug + "/" + levelNum + ".jpg";
+      thumb.onerror = function() {
+        if (thumb.src.indexOf(".jpg") !== -1) {
+          thumb.src = "foto/" + slug + "/" + levelNum + ".jpeg";
+        } else if (thumb.src.indexOf(".jpeg") !== -1) {
+          thumb.src = "foto/" + slug + "/" + levelNum + ".png";
+        } else {
+          thumb.style.display = "none";
+          dot.textContent = levelNum;
+        }
+      };
+      dot.appendChild(thumb);
+      strip.appendChild(dot);
+    })(i);
+  }
+}
+
+function updateNextPreview() {
+  var prev = document.getElementById("next-preview");
+  var slug = currentMember.toLowerCase();
+  var lvNum = nextDropLv + 1;
+  prev.innerHTML = "";
+  prev.style.background = LEVELS[nextDropLv].color;
+  var img = document.createElement("img");
+  img.src = "foto/" + slug + "/" + lvNum + ".jpg";
+  img.style.width = "100%";
+  img.style.height = "100%";
+  img.style.objectFit = "cover";
+  img.onerror = function() { img.style.display = "none"; };
+  prev.appendChild(img);
+}
+function startMemberGame(memberName) {
+  currentMember = memberName;
+  balls = new Array();
+  particles = new Array();
+  floatingTexts = new Array();
+  score = 0;
+  isClear = false;
+  isGameOver = false;
+  canDrop = true;
+  dangerTimer = 0;
+  dropCountdown = 220;
+  dropX = canvas.width / 2;
+  currentDropLv = Math.floor(Math.random() * 5);
+  nextDropLv = Math.floor(Math.random() * 5);
+
+  document.getElementById("menu-view").classList.add("hidden");
+  document.getElementById("gameover-modal").classList.add("hidden");
+  document.getElementById("game-view").classList.remove("hidden");
+  document.getElementById("hud-member").textContent = memberName.toUpperCase();
+  document.getElementById("hud-score").textContent = "0";
+  document.getElementById("clear-banner").classList.add("hidden");
+
+  preloadMemberPhotos(memberName);
+  updateNextPreview();
+
+  if (animFrameId) cancelAnimationFrame(animFrameId);
+  gameLoop();
+}
+
+function spawnParticles(x, y, color, count) {
+  for (var i = 0; i < count; i++) {
+    var angle = Math.random() * Math.PI * 2;
+    var speed = 1.5 + Math.random() * 4.5;
+    particles.push({
+      x: x, y: y,
+      vx: Math.cos(angle) * speed,
+      vy: Math.sin(angle) * speed,
+      life: 1,
+      color: color,
+      size: 3 + Math.random() * 4
+    });
+  }
+}
+
+function addFloatingText(x, y, text, color) {
+  floatingTexts.push({ x: x, y: y, text: text, color: color, life: 1 });
+}
+
+function dropBall() {
+  if (!canDrop || isGameOver) return;
+  var r = LEVELS[currentDropLv].r;
+  var clampedX = Math.max(r + 6, Math.min(canvas.width - r - 6, dropX));
+
+  balls.push({
+    x: clampedX,
+    y: DANGER_Y - 12,
+    vx: (Math.random() - 0.5) * 0.6,
+    vy: 1.8,
+    lv: currentDropLv,
+    r: r,
+    scale: 1,
+    merged: false
+  });
+
+  playTone(320 + currentDropLv * 45, "sine", 0.12);
+  currentDropLv = nextDropLv;
+  nextDropLv = Math.floor(Math.random() * 5);
+  updateNextPreview();
+
+  canDrop = false;
+  dropCountdown = 220;
+  setTimeout(function() { canDrop = true; }, 420);
+}
+
+function updatePhysics() {
+  var gravity = 0.42;
+  var friction = 0.992;
+  var bounce = 0.48;
+
+  for (var i = 0; i < balls.length; i++) {
+    var b = balls[i];
+    b.vy += gravity;
+    b.vx *= friction;
+    b.x += b.vx;
+    b.y += b.vy;
+    if (b.scale > 1) b.scale += (1 - b.scale) * 0.18;
+
+    if (b.x - b.r < 0) { b.x = b.r; b.vx = Math.abs(b.vx) * bounce; }
+    if (b.x + b.r > canvas.width) { b.x = canvas.width - b.r; b.vx = -Math.abs(b.vx) * bounce; }
+    if (b.y + b.r > canvas.height) {
+      b.y = canvas.height - b.r;
+      b.vy = -Math.abs(b.vy) * bounce;
+      if (Math.abs(b.vy) < 0.6) b.vy = 0;
+    }
+  }
+
+  for (var step = 0; step < 3; step++) {
+    for (var i = 0; i < balls.length; i++) {
+      for (var j = i + 1; j < balls.length; j++) {
+        var a = balls[i];
+        var b = balls[j];
+        if (a.merged || b.merged) continue;
+
+        var dx = b.x - a.x;
+        var dy = b.y - a.y;
+        var dist = Math.hypot(dx, dy);
+        var minDist = a.r + b.r;
+
+        if (dist < minDist && dist > 0) {
+          if (a.lv === b.lv) {
+            a.merged = true;
+            b.merged = true;
+            var mx = (a.x + b.x) / 2;
+            var my = (a.y + b.y) / 2;
+
+            if (a.lv === 9) {
+              score += 2000;
+              spawnParticles(mx, my, "#ffb703", 36);
+              spawnParticles(mx, my, "#ff1e27", 28);
+              addFloatingText(mx, my, "💥 +2000 ULTIMATE!", "#ffb703");
+              playTone(880, "triangle", 0.45);
+            } else {
+              var nextLv = a.lv + 1;
+              var gain = LEVELS[nextLv].pts;
+              score += gain;
+              balls.push({
+                x: mx, y: my, vx: 0, vy: -1.2,
+                lv: nextLv, r: LEVELS[nextLv].r, scale: 1.28, merged: false
+              });
+              spawnParticles(mx, my, LEVELS[nextLv].color, 16);
+              addFloatingText(mx, my, "+" + gain, "#fff");
+              playTone(400 + nextLv * 55, "triangle", 0.18);
+
+              if (nextLv === 9 && !isClear) {
+                isClear = true;
+                document.getElementById("clear-banner").classList.remove("hidden");
+                addFloatingText(canvas.width / 2, 180, "🏆 CLEAR! LEVEL 10!", "#ffb703");
+              }
+            }
+            document.getElementById("hud-score").textContent = score;
+          } else {
+            var overlap = (minDist - dist) * 0.5;
+            var nx = dx / dist;
+            var ny = dy / dist;
+            a.x -= nx * overlap;
+            a.y -= ny * overlap;
+            b.x += nx * overlap;
+            b.y += ny * overlap;
+
+            var rvx = b.vx - a.vx;
+            var rvy = b.vy - a.vy;
+            var velAlongNormal = rvx * nx + rvy * ny;
+            if (velAlongNormal < 0) {
+              var imp = -(1 + bounce) * velAlongNormal * 0.5;
+              a.vx -= imp * nx;
+              a.vy -= imp * ny;
+              b.vx += imp * nx;
+              b.vy += imp * ny;
+            }
+          }
+        }
+      }
+    }
+  }
+
+  balls = balls.filter(function(b) { return !b.merged; });
+
+  var overLine = false;
+  for (var i = 0; i < balls.length; i++) {
+    if (balls[i].y - balls[i].r < DANGER_Y && Math.abs(balls[i].vy) < 1.2) {
+      overLine = true;
+      break;
+    }
+  }
+  if (overLine) {
+    dangerTimer++;
+    if (dangerTimer > 55) triggerGameOver();
+  } else {
+    dangerTimer = 0;
+  }
+}
+
+function drawBall(x, y, r, lvIdx, scale) {
+  var drawR = r * scale;
+  var info = LEVELS[lvIdx];
+  var img = levelImages[lvIdx];
+
+  ctx.save();
+  ctx.beginPath();
+  ctx.arc(x, y, drawR, 0, Math.PI * 2);
+  ctx.closePath();
+  ctx.fillStyle = info.color;
+  ctx.fill();
+  ctx.clip();
+
+  if (img && img.complete && img.naturalWidth > 0) {
+    ctx.drawImage(img, x - drawR, y - drawR, drawR * 2, drawR * 2);
+  } else {
+    ctx.fillStyle = "#fff";
+    ctx.font = "900 " + Math.max(12, Math.round(drawR * 0.65)) + "px sans-serif";
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.fillText(lvIdx + 1, x, y);
+  }
+
+  var grad = ctx.createRadialGradient(x - drawR * 0.3, y - drawR * 0.35, drawR * 0.05, x, y, drawR);
+  grad.addColorStop(0, "rgba(255,255,255,0.35)");
+  grad.addColorStop(0.5, "rgba(255,255,255,0)");
+  grad.addColorStop(1, "rgba(0,0,0,0.28)");
+  ctx.fillStyle = grad;
+  ctx.fillRect(x - drawR, y - drawR, drawR * 2, drawR * 2);
+  ctx.restore();
+
+  ctx.beginPath();
+  ctx.arc(x, y, drawR, 0, Math.PI * 2);
+  ctx.lineWidth = lvIdx >= 8 ? 3.5 : 2;
+  ctx.strokeStyle = lvIdx === 9 ? "#ffb703" : "#ff6b00";
+  ctx.stroke();
+}
+
+function gameLoop() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+  ctx.save();
+  ctx.setLineDash([6, 6]);
+  ctx.strokeStyle = dangerTimer > 0 ? "#ff1e27" : "rgba(255, 107, 0, 0.5)";
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.moveTo(0, DANGER_Y);
+  ctx.lineTo(canvas.width, DANGER_Y);
+  ctx.stroke();
+  ctx.restore();
+
+  if (canDrop && !isGameOver) {
+    dropCountdown--;
+    if (dropCountdown <= 0) {
+      dropBall();
+    }
+
+    var r = LEVELS[currentDropLv].r;
+    var clampedX = Math.max(r + 6, Math.min(canvas.width - r - 6, dropX));
+    if (guideEnabled) {
+      ctx.save();
+      ctx.setLineDash([4, 6]);
+      ctx.strokeStyle = "rgba(255, 183, 3, 0.35)";
+      ctx.beginPath();
+      ctx.moveTo(clampedX, DANGER_Y);
+      ctx.lineTo(clampedX, canvas.height);
+      ctx.stroke();
+      ctx.restore();
+    }
+    drawBall(clampedX, DANGER_Y - 22, r, currentDropLv, 1);
+
+    // Indikator waktu jatuh otomatis di pojok kiri atas kotak
+    var secLeft = Math.ceil(dropCountdown / 60);
+    ctx.fillStyle = secLeft <= 1 ? "#ff1e27" : "#ffb703";
+    ctx.font = "900 12px sans-serif";
+    ctx.textAlign = "left";
+    ctx.fillText("⏱️ " + secLeft + "d", 10, 20);
+  }
+
+  updatePhysics();
+
+  for (var i = 0; i < balls.length; i++) {
+    drawBall(balls[i].x, balls[i].y, balls[i].r, balls[i].lv, balls[i].scale);
+  }
+
+  for (var i = particles.length - 1; i >= 0; i--) {
+    var p = particles[i];
+    p.x += p.vx;
+    p.y += p.vy;
+    p.life -= 0.035;
+    if (p.life <= 0) { particles.splice(i, 1); continue; }
+    ctx.globalAlpha = p.life;
+    ctx.fillStyle = p.color;
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+    ctx.fill();
+  }
+  ctx.globalAlpha = 1;
+
+  for (var i = floatingTexts.length - 1; i >= 0; i--) {
+    var ft = floatingTexts[i];
+    ft.y -= 1.1;
+    ft.life -= 0.025;
+    if (ft.life <= 0) { floatingTexts.splice(i, 1); continue; }
+    ctx.globalAlpha = ft.life;
+    ctx.fillStyle = ft.color;
+    ctx.font = "900 15px sans-serif";
+    ctx.textAlign = "center";
+    ctx.fillText(ft.text, ft.x, ft.y);
+  }
+  ctx.globalAlpha = 1;
+
+  if (!isGameOver) animFrameId = requestAnimationFrame(gameLoop);
+}
+
+function triggerGameOver() {
+  isGameOver = true;
+  playTone(150, "sawtooth", 0.4);
+  document.getElementById("gameover-modal").classList.remove("hidden");
+  document.getElementById("modal-status-tag").textContent = isClear ? "🏆 STAGE CLEAR • SELESAI" : "🔥 PERMAINAN BERAKHIR";
+  document.getElementById("modal-member-title").textContent = "Suika " + currentMember;
+  document.getElementById("modal-final-score").textContent = score;
+
+  var gelar = "Percikan Baru ✨";
+  if (score >= 4000) gelar = "👑 Top Global Oshi " + currentMember;
+  else if (isClear) gelar = "🔥 100% Oshi Sejati " + currentMember;
+  else if (score >= 1200) gelar = "🧡 Wota Garis Keras " + currentMember;
+  document.getElementById("modal-reward-badge").textContent = "🎁 Hadiah Gelar: " + gelar;
+}
+
+function updatePointerX(clientX) {
+  var rect = canvas.getBoundingClientRect();
+  dropX = ((clientX - rect.left) / rect.width) * canvas.width;
+}
+
+canvas.addEventListener("mousemove", function(e) { updatePointerX(e.clientX); });
+canvas.addEventListener("click", function(e) { updatePointerX(e.clientX); dropBall(); });
+canvas.addEventListener("touchmove", function(e) {
+  e.preventDefault();
+  if (e.touches && e.touches.length > 0) updatePointerX(e.touches[0].clientX);
+}, { passive: false });
+canvas.addEventListener("touchend", function(e) {
+  e.preventDefault();
+  dropBall();
+});
+
+document.querySelectorAll(".tab-btn").forEach(function(btn) {
+  btn.addEventListener("click", function() {
+    document.querySelectorAll(".tab-btn").forEach(function(b) { b.classList.remove("active"); });
+    document.querySelectorAll(".tab-content").forEach(function(c) { c.classList.add("hidden"); });
+    btn.classList.add("active");
+    document.getElementById(btn.getAttribute("data-tab")).classList.remove("hidden");
+  });
+});
+
+document.getElementById("lb-member-select").addEventListener("change", function() {
+  renderLeaderboard(this.value);
+});
+document.getElementById("opt-sfx").addEventListener("change", function() { sfxEnabled = this.checked; });
+document.getElementById("opt-guide").addEventListener("change", function() { guideEnabled = this.checked; });
+document.getElementById("opt-ext").addEventListener("change", function() {
+  photoExt = this.value;
+  renderMemberMenu();
+});
+
+document.getElementById("btn-back-menu").addEventListener("click", function() {
+  isGameOver = true;
+  if (animFrameId) cancelAnimationFrame(animFrameId);
+  document.getElementById("game-view").classList.add("hidden");
+  document.getElementById("menu-view").classList.remove("hidden");
+  renderMemberMenu();
+});
+
+document.getElementById("btn-submit-score").addEventListener("click", function() {
+  var playerName = document.getElementById("submit-player-name").value.trim() || "Fans " + currentMember;
+  var data = getStorageData();
+  if (!data.lb[currentMember]) data.lb[currentMember] = [];
+  data.lb[currentMember].push({ name: playerName, score: score, clear: isClear });
+  data.lb[currentMember].sort(function(a, b) { return b.score - a.score; });
+  data.lb[currentMember] = data.lb[currentMember].slice(0, 10);
+  if (isClear) data.cleared[currentMember] = true;
+  saveStorageData(data);
+
+  document.getElementById("gameover-modal").classList.add("hidden");
+  document.getElementById("game-view").classList.add("hidden");
+  document.getElementById("menu-view").classList.remove("hidden");
+  renderMemberMenu();
+  document.querySelector('[data-tab="tab-lb"]').click();
+  document.getElementById("lb-member-select").value = currentMember;
+  renderLeaderboard(currentMember);
+});
+
+document.getElementById("btn-play-again").addEventListener("click", function() {
+  startMemberGame(currentMember);
+});
+
+renderMemberMenu();
+</script>
+</body>
+</html>

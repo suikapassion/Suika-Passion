@@ -854,7 +854,6 @@ document.getElementById("btn-submit-score").addEventListener("click", function()
   var playerName = document.getElementById("submit-player-name").value.trim() || "Fans " + currentMember;
   localStorage.setItem("suika_saved_player_name", playerName);
 
-  // Buat ID unik berdasarkan nama (huruf kecil & tanpa spasi berlebih) agar "Budi" dan "budi" dianggap 1 orang
   var userKey = playerName.toLowerCase().replace(/[^a-z0-9]/g, "_");
   if (!userKey) userKey = "player_anon";
 
@@ -864,14 +863,12 @@ document.getElementById("btn-submit-score").addEventListener("click", function()
   var cleanUrl = FIREBASE_URL.replace(/\/+$/, "");
   var recordUrl = cleanUrl + "/leaderboard/" + encodeURIComponent(currentMember) + "/" + userKey + ".json";
 
-  // Cek dulu skor lama milik nama ini di Firebase
   fetch(recordUrl)
     .then(function(res) { return res.json(); })
     .then(function(existing) {
       var bestScore = Number(score);
       var bestClear = Boolean(isClear);
 
-      // Pertahankan skor tertinggi & status CLEAR jika sebelumnya sudah pernah menang
       if (existing && typeof existing.score === "number") {
         if (existing.score > bestScore) bestScore = existing.score;
         if (existing.clear) bestClear = true;
@@ -921,6 +918,11 @@ document.getElementById("btn-submit-score").addEventListener("click", function()
       btn.textContent = "SIMPAN KE TOP 10 LEADERBOARD 🏆";
       alert("Gagal mengirim skor ke server online, cek koneksi internet!");
     });
+});
+
+document.getElementById("btn-play-again").addEventListener("click", function() {
+  document.getElementById("gameover-modal").classList.add("hidden");
+  startMemberGame(currentMember);
 });
 
 renderMemberMenu();

@@ -793,6 +793,8 @@ function triggerGameOver() {
   isGameOver = true;
   playTone(150, "sawtooth", 0.4);
   document.getElementById("gameover-modal").classList.remove("hidden");
+  var savedName = localStorage.getItem("suika_saved_player_name") || "";
+  document.getElementById("submit-player-name").value = savedName;
   document.getElementById("modal-status-tag").textContent = isClear ? "🏆 STAGE CLEAR • SELESAI" : "🔥 PERMAINAN BERAKHIR";
   document.getElementById("modal-member-title").textContent = "Suika " + currentMember;
   document.getElementById("modal-final-score").textContent = score;
@@ -850,38 +852,75 @@ document.getElementById("btn-back-menu").addEventListener("click", function() {
 document.getElementById("btn-submit-score").addEventListener("click", function() {
   var btn = this;
   var playerName = document.getElementById("submit-player-name").value.trim() || "Fans " + currentMember;
+  localStorage.setItem("suika_saved_player_name", playerName);
+
+  // Buat ID unik berdasarkan nama (huruf kecil & tanpa spasi berlebih) agar "Budi" dan "budi" dianggap 1 orang
+  var userKey = playerName.toLowerCase().replace(/[^a-z0-9]/g, "_");
+  if (!userKey) userKey = "player_anon";
+
   btn.disabled = true;
-  btn.textContent = "⏳ MENGIRIM SKOR...";
+  btn.textContent = "⏳ MENYIMPAN REKOR...";
 
-  var data = getStorageData();
-  if (!data.lb[currentMember]) data.lb[currentMember] = [];
-  data.lb[currentMember].push({ name: playerName, score: score, clear: isClear });
-  data.lb[currentMember].sort(function(a, b) { return b.score - a.score; });
-  data.lb[currentMember] = data.lb[currentMember].slice(0, 10);
-  if (isClear) data.cleared[currentMember] = true;
-  saveStorageData(data);
+  var cleanUrl = FIREBASE_URL.replace(/\/+$/, "");
+  var recordUrl = cleanUrl + "/leaderboard/" + encodeURIComponent(currentMember) + "/" + userKey + ".json";
 
-  fetch(FIREBASE_URL + "/leaderboard/" + encodeURIComponent(currentMember) + ".json", {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ name: playerName, score: score, clear: isClear, time: Date.now() })
-  })
-  .then(function() {
-    btn.disabled = false;
-    btn.textContent = "SIMPAN KE TOP 10 LEADERBOARD 🏆";
-    document.getElementById("gameover-modal").classList.add("hidden");
-    document.getElementById("game-view").classList.add("hidden");
-    document.getElementById("menu-view").classList.remove("hidden");
-    renderMemberMenu();
-    document.querySelector('[data-tab="tab-lb"]').click();
-    document.getElementById("lb-member-select").value = currentMember;
-    renderLeaderboard(currentMember);
-  })
-  .catch(function() {
-    btn.disabled = false;
-    btn.textContent = "SIMPAN KE TOP 10 LEADERBOARD 🏆";
-    alert("Gagal mengirim skor ke server online, coba lagi!");
-  });
+  // Cek dulu skor lama milik nama ini di Firebase
+  fetch(recordUrl)
+    .then(function(res) { return res.json(); })
+    .then(function(existing) {
+      var bestScore = Number(score);
+      var bestClear = Boolean(isClear);
+
+      // Pertahankan skor tertinggi & status CLEAR jika sebelumnya sudah pernah menang
+      if (existing && typeof existing.score === "number") {
+        if (existing.score > bestScore) bestScore = existing.score;
+        if (existing.clear) bestClear = true;
+      }
+
+      return fetch(recordUrl, {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name: playerName,
+          score: bestScore,
+          clear: bestClear,
+          time: Date.now()
+        })
+      });
+    })
+    .then(function(res) { return res.json(); })
+    .then(function(result) {
+      btn.disabled = false;
+      btn.textContent = "SIMPAN KE TOP 10 LEADERBOARD 🏆";
+      if (!result || result.error) {
+        alert("Gagal menyimpan ke Firebase: " + (result && result.error ? result.error : "Periksa Rules Firebase"));
+        return;
+      }
+
+      var data = getStorageData();
+      if (!data.lb[currentMember]) data.lb[currentMember] = [];
+      data.lb[currentMember] = data.lb[currentMember].filter(function(item) {
+        return item.name.toLowerCase() !== playerName.toLowerCase();
+      });
+      data.lb[currentMember].push({ name: playerName, score: result.score, clear: result.clear });
+      data.lb[currentMember].sort(function(a, b) { return b.score - a.score; });
+      data.lb[currentMember] = data.lb[currentMember].slice(0, 10);
+      if (result.clear) data.cleared[currentMember] = true;
+      saveStorageData(data);
+
+      document.getElementById("gameover-modal").classList.add("hidden");
+      document.getElementById("game-view").classList.add("hidden");
+      document.getElementById("menu-view").classList.remove("hidden");
+      renderMemberMenu();
+      document.querySelector('[data-tab="tab-lb"]').click();
+      document.getElementById("lb-member-select").value = currentMember;
+      renderLeaderboard(currentMember);
+    })
+    .catch(function() {
+      btn.disabled = false;
+      btn.textContent = "SIMPAN KE TOP 10 LEADERBOARD 🏆";
+      alert("Gagal mengirim skor ke server online, cek koneksi internet!");
+    });
 });
 
 renderMemberMenu();

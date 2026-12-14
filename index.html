@@ -251,7 +251,7 @@
     </div>
     <input type="text" id="submit-player-name" placeholder="Tulis namamu untuk Top 10..." maxlength="16" style="width:100%; margin-bottom:10px; text-align:center;">
     <button type="button" class="btn-fire" id="btn-submit-score" style="margin-bottom:8px;">SIMPAN KE TOP 10 LEADERBOARD 🏆</button>
-    <button type="button" class="btn-ghost" id="btn-play-again" style="width:100%;">Main Ulang Member Ini 🔄</button>
+    <button type="button" class="btn-ghost" id="btn-play-again" onclick="ulangMainMember()" style="width:100%;">Main Ulang Member Ini 🔄</button>
   </div>
 </div>
 <script>
@@ -924,6 +924,11 @@ document.getElementById("btn-play-again").addEventListener("click", function() {
   document.getElementById("gameover-modal").classList.add("hidden");
   startMemberGame(currentMember);
 });
+
+function ulangMainMember() {
+  document.getElementById("gameover-modal").classList.add("hidden");
+  startMemberGame(currentMember);
+}
 
 renderMemberMenu();
 </script>

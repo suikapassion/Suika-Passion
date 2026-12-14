@@ -205,13 +205,6 @@
           <span>🎯 Garis Bidik Jatuh</span>
           <input type="checkbox" id="opt-guide" checked style="width:18px; height:18px; accent-color:var(--fire-orange);">
         </div>
-        <div class="setting-row">
-          <span>🖼️ Ekstensi File Foto</span>
-          <select id="opt-ext">
-            <option value="png">.PNG (Lingkaran Transparan)</option>
-            <option value="jpg">.JPG (Foto Persegi)</option>
-          </select>
-        </div>
       </div>
     </div>
 
@@ -836,10 +829,6 @@ document.getElementById("lb-member-select").addEventListener("change", function(
 });
 document.getElementById("opt-sfx").addEventListener("change", function() { sfxEnabled = this.checked; });
 document.getElementById("opt-guide").addEventListener("change", function() { guideEnabled = this.checked; });
-document.getElementById("opt-ext").addEventListener("change", function() {
-  photoExt = this.value;
-  renderMemberMenu();
-});
 
 document.getElementById("btn-back-menu").addEventListener("click", function() {
   isGameOver = true;

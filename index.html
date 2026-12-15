@@ -942,15 +942,6 @@ var PLAYLIST_LAGU = [
   { judul: "4. Langit Biru Cinta Searah", file: "musik/lagu4.mp3" },
   { judul: "5. End Roll", file: "musik/lagu5.mp3" },
   { judul: "6. Si Bintang Jatuh yang Egois", file: "musik/lagu6.mp3" },
-  { judul: "7. Arashi no Yoru ni wa", file: "musik/lagu7.mp3" },
-  { judul: "8. Musim Panas yang Kacau", file: "musik/lagu8.mp3" },
-  { judul: "9. Tsuki no Katachi", file: "musik/lagu9.mp3" },
-  { judul: "10. Kaiyuugyou no Capacity", file: "musik/lagu10.mp3" },
-  { judul: "11. Fan Letter", file: "musik/lagu11.mp3" },
-  { judul: "12. Magic Hour", file: "musik/lagu12.mp3" },
-  { judul: "13. Beloklah ke Kanan", file: "musik/lagu13.mp3" },
-  { judul: "14. Cinta Pertama Butterfly", file: "musik/lagu14.mp3" },
-  { judul: "15. Pareo adalah Emerald", file: "musik/lagu15.mp3" }
 ];
 var currentTrackIdx = 0;
 var bgmEnabled = true;
@@ -997,18 +988,23 @@ function ubahVolumeBGM(val) {
 }
 
 var bgmEl = document.getElementById("bgm-player");
-if (bgmEl) {
-  bgmEl.addEventListener("ended", function() {
-    nextBGM();
-  });
-  bgmEl.addEventListener("error", function() {
-    // Jika file lagu berikutnya belum di-upload, kembali ke lagu 1 agar tidak macet
-    if (currentTrackIdx !== 0) {
-      currentTrackIdx = 0;
-      mulaiMusikLatar();
-    }
-  });
+if (!bgmEl) {
+  bgmEl = document.createElement("audio");
+  bgmEl.id = "bgm-player";
+  bgmEl.preload = "auto";
+  document.body.appendChild(bgmEl);
 }
+
+bgmEl.addEventListener("ended", function() {
+  nextBGM();
+});
+
+bgmEl.addEventListener("error", function() {
+  if (currentTrackIdx !== 0) {
+    currentTrackIdx = 0;
+    mulaiMusikLatar();
+  }
+});
 
 renderMemberMenu();
 </script>

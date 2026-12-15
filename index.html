@@ -226,11 +226,24 @@
       <span class="clear-status">🏆 STATUS: CLEAR! LANJUTKAN UNTUK KEJAR REKOR!</span>
     </div>
 
+    <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; background:rgba(0,0,0,0.45); border:1px solid rgba(255,107,0,0.35); border-radius:12px; padding:6px 10px; margin-bottom:8px;">
+      <div style="display:flex; align-items:center; gap:5px;">
+        <button type="button" class="btn-ghost" id="btn-toggle-bgm" onclick="toggleBGM()" style="padding:4px 8px; font-size:11px;">🎵 ON</button>
+        <button type="button" class="btn-ghost" id="btn-next-bgm" onclick="nextBGM()" style="padding:4px 8px; font-size:11px;">⏭️ Next</button>
+      </div>
+      <div id="bgm-title" style="font-size:10px; color:#ffd6cc; font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:115px;">Track 1</div>
+      <div style="display:flex; align-items:center; gap:4px;">
+        <span style="font-size:12px;">🔉</span>
+        <input type="range" id="bgm-volume" min="0" max="100" value="50" oninput="ubahVolumeBGM(this.value)" style="width:65px; accent-color:var(--fire-orange); cursor:pointer;">
+      </div>
+    </div>
+
     <div class="canvas-wrap">
       <canvas id="suika-canvas" width="380" height="500"></canvas>
     </div>
 
     <div class="evo-strip" id="evo-strip"></div>
+      <audio id="bgm-player" preload="auto"></audio>
   </div>
 </div>
 
@@ -509,6 +522,9 @@ function startMemberGame(memberName) {
 
   preloadMemberPhotos(memberName);
   updateNextPreview();
+currentTrackIdx = Math.floor(Math.random() * PLAYLIST_LAGU.length);
+mulaiMusikLatar();
+
 
   if (animFrameId) cancelAnimationFrame(animFrameId);
   gameLoop();
@@ -917,6 +933,81 @@ document.getElementById("btn-play-again").addEventListener("click", function() {
 function ulangMainMember() {
   document.getElementById("gameover-modal").classList.add("hidden");
   startMemberGame(currentMember);
+}
+
+var PLAYLIST_LAGU = [
+  { judul: "1. Dekat Namun Jauh", file: "musik/lagu1.mp3" },
+  { judul: "2. Cinta Tak Berbalas Finally", file: "musik/lagu2.mp3" },
+  { judul: "3. Keringat Itu Tidak Berbohong", file: "musik/lagu3.mp3" },
+  { judul: "4. Langit Biru Cinta Searah", file: "musik/lagu4.mp3" },
+  { judul: "5. End Roll", file: "musik/lagu5.mp3" },
+  { judul: "6. Si Bintang Jatuh yang Egois", file: "musik/lagu6.mp3" },
+  { judul: "7. Arashi no Yoru ni wa", file: "musik/lagu7.mp3" },
+  { judul: "8. Musim Panas yang Kacau", file: "musik/lagu8.mp3" },
+  { judul: "9. Tsuki no Katachi", file: "musik/lagu9.mp3" },
+  { judul: "10. Kaiyuugyou no Capacity", file: "musik/lagu10.mp3" },
+  { judul: "11. Fan Letter", file: "musik/lagu11.mp3" },
+  { judul: "12. Magic Hour", file: "musik/lagu12.mp3" },
+  { judul: "13. Beloklah ke Kanan", file: "musik/lagu13.mp3" },
+  { judul: "14. Cinta Pertama Butterfly", file: "musik/lagu14.mp3" },
+  { judul: "15. Pareo adalah Emerald", file: "musik/lagu15.mp3" }
+];
+var currentTrackIdx = 0;
+var bgmEnabled = true;
+
+function mulaiMusikLatar() {
+  var player = document.getElementById("bgm-player");
+  var titleEl = document.getElementById("bgm-title");
+  var track = PLAYLIST_LAGU[currentTrackIdx];
+  if (titleEl && track) titleEl.textContent = track.judul;
+  if (!bgmEnabled || !player || !track) return;
+
+  if (!player.src || player.src.indexOf(track.file) === -1) {
+    player.src = track.file;
+  }
+  var volSlider = document.getElementById("bgm-volume");
+  player.volume = volSlider ? (volSlider.value / 100) : 0.5;
+  player.play().catch(function() {});
+}
+
+function toggleBGM() {
+  var player = document.getElementById("bgm-player");
+  var btn = document.getElementById("btn-toggle-bgm");
+  bgmEnabled = !bgmEnabled;
+  if (bgmEnabled) {
+    btn.textContent = "🎵 ON";
+    mulaiMusikLatar();
+  } else {
+    btn.textContent = "🔇 OFF";
+    if (player) player.pause();
+  }
+}
+
+function nextBGM() {
+  currentTrackIdx = (currentTrackIdx + 1) % PLAYLIST_LAGU.length;
+  bgmEnabled = true;
+  var btn = document.getElementById("btn-toggle-bgm");
+  if (btn) btn.textContent = "🎵 ON";
+  mulaiMusikLatar();
+}
+
+function ubahVolumeBGM(val) {
+  var player = document.getElementById("bgm-player");
+  if (player) player.volume = val / 100;
+}
+
+var bgmEl = document.getElementById("bgm-player");
+if (bgmEl) {
+  bgmEl.addEventListener("ended", function() {
+    nextBGM();
+  });
+  bgmEl.addEventListener("error", function() {
+    // Jika file lagu berikutnya belum di-upload, kembali ke lagu 1 agar tidak macet
+    if (currentTrackIdx !== 0) {
+      currentTrackIdx = 0;
+      mulaiMusikLatar();
+    }
+  });
 }
 
 renderMemberMenu();

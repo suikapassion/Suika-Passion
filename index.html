@@ -360,9 +360,18 @@
       </div>
     </div>
 
+    <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; margin-bottom:8px;">
+      <button type="button" class="btn-ghost" id="btn-pause" onclick="togglePause()" style="flex:1; padding:6px 8px; font-size:11px;">⏸️ Pause</button>
+      <button type="button" class="btn-ghost" id="btn-bomb" onclick="aktifkanBantuanPecah()" style="flex:1; padding:6px 8px; font-size:11px; border-color:var(--accent); color:var(--accent);">💥 Pecah Balon (1x)</button>
+    </div>
+
     <div class="canvas-wrap">
       <canvas id="suika-canvas" width="380" height="500"></canvas>
     </div>
+      <div id="pause-overlay" class="hidden" style="position:absolute; inset:0; background:rgba(0,0,0,0.78); display:flex; flex-direction:column; justify-content:center; align-items:center; gap:12px; z-index:10;">
+        <div style="font-size:22px; font-weight:900; color:var(--accent);">⏸️ GAME DI-PAUSE</div>
+        <button type="button" class="btn-fire" onclick="togglePause()" style="width:160px;">▶️ Lanjut Main</button>
+      </div>
 
     <div class="evo-strip" id="evo-strip"></div>
   </div>
@@ -701,6 +710,15 @@ function startMemberGame(memberName) {
   score = 0;
   isClear = false;
   isGameOver = false;
+isPaused = false;
+bombAvailable = 1;
+isBombMode = false;
+document.getElementById("pause-overlay").classList.add("hidden");
+var btnBomb = document.getElementById("btn-bomb");
+if (btnBomb) {
+  btnBomb.textContent = "💥 Pecah Balon (1x)";
+  btnBomb.style.opacity = "1";
+}
   canDrop = true;
   dangerTimer = 0;
   dropCountdown = 220;
@@ -919,6 +937,7 @@ function drawBall(x, y, r, lvIdx, scale) {
 }
 
 function gameLoop() {
+if (isPaused) return;
   ctx.clearRect(0, 0, canvas.width, canvas.height);
   var team = TEAMS[currentTeamKey];
 
@@ -1019,15 +1038,54 @@ function updatePointerX(clientX) {
   var rect = canvas.getBoundingClientRect();
   dropX = ((clientX - rect.left) / rect.width) * canvas.width;
 }
-canvas.addEventListener("mousemove", function(e) { updatePointerX(e.clientX); });
-canvas.addEventListener("click", function(e) { updatePointerX(e.clientX); dropBall(); });
+function tanganiKlikCanvas(clientX, clientY) {
+  if (isPaused || isGameOver) return;
+  var rect = canvas.getBoundingClientRect();
+  var clickX = ((clientX - rect.left) / rect.width) * canvas.width;
+  var clickY = ((clientY - rect.top) / rect.height) * canvas.height;
+
+  if (isBombMode) {
+    for (var i = balls.length - 1; i >= 0; i--) {
+      var b = balls[i];
+      var jarak = Math.hypot(clickX - b.x, clickY - b.y);
+      if (jarak <= b.r + 6) {
+        spawnParticles(b.x, b.y, "#ffd166", 28);
+        addFloatingText(b.x, b.y, "💥 PECAH!", "#ffd166");
+        playTone(220, "sawtooth", 0.25);
+        balls.splice(i, 1);
+
+        isBombMode = false;
+        bombAvailable = 0;
+        var btnBomb = document.getElementById("btn-bomb");
+        if (btnBomb) {
+          btnBomb.textContent = "💥 Bantuan Habis";
+          btnBomb.style.opacity = "0.5";
+        }
+        return;
+      }
+    }
+    return;
+  }
+
+  dropX = clickX;
+  dropBall();
+}
+
+canvas.addEventListener("mousemove", function(e) {
+  if (!isPaused) updatePointerX(e.clientX);
+});
+canvas.addEventListener("click", function(e) {
+  tanganiKlikCanvas(e.clientX, e.clientY);
+});
 canvas.addEventListener("touchmove", function(e) {
   e.preventDefault();
-  if (e.touches && e.touches.length > 0) updatePointerX(e.touches[0].clientX);
+  if (!isPaused && e.touches && e.touches.length > 0) updatePointerX(e.touches[0].clientX);
 }, { passive: false });
 canvas.addEventListener("touchend", function(e) {
   e.preventDefault();
-  dropBall();
+  if (e.changedTouches && e.changedTouches.length > 0) {
+    tanganiKlikCanvas(e.changedTouches[0].clientX, e.changedTouches[0].clientY);
+  }
 });
 
 document.querySelectorAll(".tab-btn").forEach(function(btn) {
@@ -1230,6 +1288,43 @@ bgmEl.addEventListener("error", function() {
     mulaiMusikLatar();
   }
 });
+
+function togglePause() {
+  if (isGameOver) return;
+  isPaused = !isPaused;
+  var overlay = document.getElementById("pause-overlay");
+  var btnPause = document.getElementById("btn-pause");
+  if (isPaused) {
+    if (overlay) overlay.classList.remove("hidden");
+    if (btnPause) btnPause.textContent = "▶️ Lanjut";
+    if (typeof bgmEl !== "undefined" && bgmEl) bgmEl.pause();
+  } else {
+    if (overlay) overlay.classList.add("hidden");
+    if (btnPause) btnPause.textContent = "⏸️ Pause";
+    if (typeof mulaiMusikLatar === "function" && bgmEnabled) mulaiMusikLatar();
+    gameLoop();
+  }
+}
+
+function aktifkanBantuanPecah() {
+  if (isGameOver || isPaused) return;
+  if (bombAvailable <= 0) {
+    alert("Kesempatan bantuan pecah balon (1x per game) sudah habis!");
+    return;
+  }
+  if (balls.length === 0) {
+    alert("Belum ada balon di dalam kotak!");
+    return;
+  }
+  isBombMode = !isBombMode;
+  var btnBomb = document.getElementById("btn-bomb");
+  if (isBombMode) {
+    btnBomb.textContent = "🎯 Tap Balon yg Mau Dipecah!";
+    addFloatingText(canvas.width / 2, 160, "🎯 PILIH 1 BALON!", "#ffd166");
+  } else {
+    btnBomb.textContent = "💥 Pecah Balon (1x)";
+  }
+}
 
 catatPengunjung();
 </script>

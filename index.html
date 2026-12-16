@@ -3,89 +3,155 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>Suika Passion On Fire - JKT48 Team Passion</title>
+<title>Suika JKT48 - Love, Dream, Passion Edition</title>
 <style>
   :root {
-    --fire-red: #ff1e27;
-    --fire-orange: #ff6b00;
-    --fire-gold: #ffb703;
+    --primary: #ff1e27;
+    --secondary: #ff6b00;
+    --accent: #ffb703;
+    --bg-top: #420911;
     --stage-dark: #090406;
-    --glass: rgba(26, 10, 14, 0.92);
+    --glass: rgba(24, 10, 14, 0.92);
+    --border-glow: rgba(255, 107, 0, 0.6);
+    --soft-text: #ffd6cc;
   }
+  /* Tema Team Love (Pink) */
+  body.theme-love {
+    --primary: #ff2a85;
+    --secondary: #ff75b5;
+    --accent: #ffe066;
+    --bg-top: #4a0b29;
+    --glass: rgba(32, 10, 22, 0.92);
+    --border-glow: rgba(255, 117, 181, 0.65);
+    --soft-text: #ffd6e8;
+  }
+  /* Tema Team Dream (Biru Ceria) */
+  body.theme-dream {
+    --primary: #0077ff;
+    --secondary: #00c6ff;
+    --accent: #ffd166;
+    --bg-top: #07264d;
+    --glass: rgba(8, 22, 42, 0.92);
+    --border-glow: rgba(0, 198, 255, 0.65);
+    --soft-text: #cceeff;
+  }
+  /* Tema Team Passion (Oranye Api) */
+  body.theme-passion {
+    --primary: #ff1e27;
+    --secondary: #ff6b00;
+    --accent: #ffb703;
+    --bg-top: #420911;
+    --glass: rgba(26, 10, 14, 0.92);
+    --border-glow: rgba(255, 107, 0, 0.6);
+    --soft-text: #ffd6cc;
+  }
+
   * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; -webkit-tap-highlight-color: transparent; }
   body {
     font-family: 'Segoe UI', system-ui, sans-serif;
-    background: radial-gradient(circle at top, #420911 0%, var(--stage-dark) 75%);
+    background: radial-gradient(circle at top, var(--bg-top) 0%, var(--stage-dark) 75%);
     color: #fff;
     min-height: 100vh;
     display: flex;
     justify-content: center;
     align-items: center;
     padding: 12px;
+    transition: background 0.35s ease;
   }
   .app-shell {
     width: 100%; max-width: 460px;
     background: var(--glass);
-    border: 2px solid rgba(255, 107, 0, 0.6);
+    border: 2px solid var(--border-glow);
     border-radius: 24px;
     padding: 18px;
-    box-shadow: 0 0 40px rgba(255, 30, 39, 0.45);
+    box-shadow: 0 0 40px rgba(0, 0, 0, 0.65);
+    transition: border-color 0.35s ease;
   }
   .header-banner { text-align: center; margin-bottom: 14px; }
   .pill-tag {
     display: inline-block;
-    background: linear-gradient(90deg, var(--fire-red), var(--fire-orange));
+    background: linear-gradient(90deg, var(--primary), var(--secondary));
     padding: 4px 14px; border-radius: 99px;
     font-size: 10px; font-weight: 900; letter-spacing: 1.5px; text-transform: uppercase;
     margin-bottom: 6px;
   }
-  h1 { font-size: 24px; font-weight: 900; color: var(--fire-gold); }
+  h1 { font-size: 24px; font-weight: 900; color: var(--accent); }
+
+  /* Kartu Pilih Team */
+  .team-list { display: flex; flex-direction: column; gap: 12px; margin-top: 10px; }
+  .team-card {
+    display: flex; align-items: center; gap: 14px;
+    padding: 14px; border-radius: 18px;
+    border: 2px solid rgba(255,255,255,0.18);
+    cursor: pointer; position: relative; overflow: hidden;
+    transition: transform 0.15s, box-shadow 0.2s;
+  }
+  .team-card:active { transform: scale(0.98); }
+  .team-card.love { background: linear-gradient(135deg, #590d31, #260716); border-color: #ff75b5; }
+  .team-card.dream { background: linear-gradient(135deg, #09356b, #061833); border-color: #00c6ff; }
+  .team-card.passion { background: linear-gradient(135deg, #5c0d14, #26070a); border-color: #ff6b00; }
+  .team-card.locked { opacity: 0.72; cursor: not-allowed; }
+  .team-img-box {
+    width: 64px; height: 64px; border-radius: 14px; flex-shrink: 0;
+    background: rgba(0,0,0,0.35); border: 1.5px solid rgba(255,255,255,0.25);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 30px; overflow: hidden;
+  }
+  .team-img-box img { width: 100%; height: 100%; object-fit: cover; }
+  .team-info { text-align: left; flex: 1; }
+  .team-title { font-size: 17px; font-weight: 900; color: #fff; }
+  .team-desc { font-size: 11px; color: rgba(255,255,255,0.78); margin-top: 3px; }
+  .soon-badge {
+    background: #ff2a85; color: #fff; font-size: 9px; font-weight: 900;
+    padding: 3px 8px; border-radius: 8px; letter-spacing: 1px;
+  }
+
+  /* Navigasi Tab */
   .nav-tabs {
     display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px;
     background: rgba(0, 0, 0, 0.45); padding: 5px; border-radius: 14px;
-    border: 1px solid rgba(255, 107, 0, 0.25); margin-bottom: 14px;
+    border: 1px solid var(--border-glow); margin-bottom: 14px;
   }
   .tab-btn {
     padding: 8px 4px; border: none; border-radius: 10px;
-    background: transparent; color: #ffd6cc;
+    background: transparent; color: var(--soft-text);
     font-size: 11px; font-weight: 800; cursor: pointer;
   }
   .tab-btn.active {
-    background: linear-gradient(135deg, var(--fire-red), var(--fire-orange));
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
     color: #fff;
   }
   .member-grid {
     display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px;
-    max-height: 400px; overflow-y: auto; padding-right: 4px;
+    max-height: 390px; overflow-y: auto; padding-right: 4px;
   }
   .member-card {
-    background: linear-gradient(160deg, rgba(255, 30, 39, 0.18), rgba(0, 0, 0, 0.6));
-    border: 1.5px solid rgba(255, 107, 0, 0.45);
+    background: rgba(0, 0, 0, 0.5);
+    border: 1.5px solid var(--border-glow);
     border-radius: 16px; padding: 10px 6px;
     text-align: center; cursor: pointer; position: relative;
   }
-  .member-card:hover { border-color: var(--fire-gold); }
-  .member-card.cleared { border-color: var(--fire-gold); box-shadow: 0 0 12px rgba(255, 183, 3, 0.4); }
+  .member-card.cleared { border-color: var(--accent); box-shadow: 0 0 12px rgba(255, 209, 102, 0.4); }
   .crown-badge {
     position: absolute; top: 5px; right: 5px;
-    background: var(--fire-gold); color: #000;
+    background: var(--accent); color: #000;
     font-size: 9px; font-weight: 900; padding: 2px 5px; border-radius: 6px;
   }
   .avatar-wrap {
     width: 60px; height: 60px; margin: 0 auto 6px; border-radius: 50%;
-    padding: 2px; background: linear-gradient(135deg, var(--fire-gold), var(--fire-red));
+    padding: 2px; background: linear-gradient(135deg, var(--accent), var(--primary));
     display: flex; align-items: center; justify-content: center; overflow: hidden;
   }
   .avatar-wrap img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; }
   .avatar-fallback {
-    width: 100%; height: 100%; border-radius: 50%; background: #2b0d12;
+    width: 100%; height: 100%; border-radius: 50%; background: #1a1a1a;
     display: flex; align-items: center; justify-content: center;
-    font-weight: 900; font-size: 16px; color: var(--fire-gold);
+    font-weight: 900; font-size: 16px; color: var(--accent);
   }
   .member-name { font-size: 13px; font-weight: 800; color: #fff; }
-  .member-best { font-size: 10px; color: var(--fire-gold); margin-top: 2px; }
+  .member-best { font-size: 10px; color: var(--accent); margin-top: 2px; }
   .panel-box {
-    background: rgba(0, 0, 0, 0.45); border: 1px solid rgba(255, 107, 0, 0.35);
+    background: rgba(0, 0, 0, 0.45); border: 1px solid var(--border-glow);
     border-radius: 16px; padding: 14px; font-size: 13px; line-height: 1.5;
   }
   .setting-row {
@@ -95,8 +161,8 @@
   .setting-row:last-child { border-bottom: none; }
   select, input[type="text"] {
     padding: 9px 12px; border-radius: 10px;
-    border: 1.5px solid rgba(255, 107, 0, 0.55);
-    background: #18080b; color: #fff; font-size: 13px; outline: none;
+    border: 1.5px solid var(--border-glow);
+    background: #121216; color: #fff; font-size: 13px; outline: none;
   }
   .lb-list { list-style: none; margin-top: 10px; max-height: 280px; overflow-y: auto; }
   .lb-item {
@@ -104,43 +170,43 @@
     padding: 9px 12px; border-radius: 10px; margin-bottom: 6px;
     background: rgba(255, 255, 255, 0.06); font-size: 13px;
   }
-  .lb-item.top1 { background: rgba(255, 183, 3, 0.22); border: 1px solid var(--fire-gold); }
+  .lb-item.top1 { background: rgba(255, 209, 102, 0.22); border: 1px solid var(--accent); }
   .btn-fire {
     width: 100%; padding: 12px; border: none; border-radius: 14px;
-    background: linear-gradient(135deg, var(--fire-red), var(--fire-orange));
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
     color: #fff; font-weight: 800; font-size: 14px; cursor: pointer;
   }
   .btn-ghost {
     padding: 7px 12px; border-radius: 10px;
-    border: 1px solid rgba(255, 107, 0, 0.55);
-    background: rgba(255, 107, 0, 0.18); color: #fff;
+    border: 1px solid var(--border-glow);
+    background: rgba(255, 255, 255, 0.08); color: #fff;
     font-size: 12px; font-weight: 700; cursor: pointer;
   }
   .game-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; gap: 6px; }
   .stat-chip {
-    background: rgba(0, 0, 0, 0.55); border: 1px solid rgba(255, 107, 0, 0.45);
+    background: rgba(0, 0, 0, 0.55); border: 1px solid var(--border-glow);
     padding: 5px 10px; border-radius: 10px; font-size: 12px; font-weight: 800;
   }
   .clear-status {
-    background: linear-gradient(90deg, var(--fire-gold), var(--fire-orange));
+    background: linear-gradient(90deg, var(--accent), var(--secondary));
     color: #000; padding: 4px 10px; border-radius: 8px; font-size: 11px; font-weight: 900;
   }
   .canvas-wrap {
     width: 100%; border-radius: 18px; overflow: hidden;
-    border: 2px solid var(--fire-orange);
-    background: linear-gradient(180deg, #230a0f 0%, #0e0508 100%);
+    border: 2px solid var(--secondary);
+    background: rgba(10, 10, 14, 0.92);
   }
   canvas { display: block; width: 100%; height: auto; touch-action: none; cursor: crosshair; }
   .evo-strip {
     display: flex; justify-content: space-between; align-items: center;
     margin-top: 10px; padding: 6px 8px; border-radius: 12px;
-    background: rgba(0, 0, 0, 0.45); border: 1px solid rgba(255, 107, 0, 0.3);
+    background: rgba(0, 0, 0, 0.45); border: 1px solid var(--border-glow);
   }
   .evo-dot {
     width: 24px; height: 24px; border-radius: 50%;
-    border: 1.5px solid var(--fire-orange);
+    border: 1.5px solid var(--secondary);
     display: flex; align-items: center; justify-content: center;
-    font-size: 9px; font-weight: 900; overflow: hidden; background: #260c11;
+    font-size: 9px; font-weight: 900; overflow: hidden; background: #1a1a1a;
   }
   .evo-dot img { width: 100%; height: 100%; object-fit: cover; }
   .modal-overlay {
@@ -149,20 +215,75 @@
   }
   .modal-card {
     width: 100%; max-width: 390px;
-    background: linear-gradient(155deg, #2b0b11, #140609);
-    border: 2px solid var(--fire-gold); border-radius: 22px;
+    background: var(--glass);
+    border: 2px solid var(--accent); border-radius: 22px;
     padding: 20px; text-align: center;
   }
   .hidden { display: none !important; }
   .disclaimer { margin-top: 10px; font-size: 10px; color: rgba(255, 255, 255, 0.45); text-align: center; }
 </style>
 </head>
-<body>
+
+<body class="theme-passion">
 <div class="app-shell">
-  <div id="menu-view">
+
+  <!-- HALAMAN 1: PILIH TEAM (LOVE / DREAM / PASSION) -->
+  <div id="team-select-view">
     <div class="header-banner">
-      <div class="pill-tag">🔥 Passion On Fire • Suika Edition 🔥</div>
-      <h1>SUIKA TEAM PASSION</h1>
+      <div class="pill-tag">💖 Love • ⭐ Dream • 🔥 Passion</div>
+      <h1>SUIKA JKT48</h1>
+      <p style="font-size:12px; color:var(--soft-text); margin-top:4px;">Pilih Tim favoritmu untuk mulai bermain!</p>
+    </div>
+
+    <div class="team-list">
+      <!-- TEAM LOVE (COMING SOON) -->
+      <div class="team-card love locked" onclick="alert('💖 Team Love akan segera hadir (Coming Soon)!')">
+        <div class="team-img-box">
+          <img src="foto/team-love.png" alt="Team Love" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+          <span style="display:none;">💖</span>
+        </div>
+        <div class="team-info">
+          <div class="team-title">TEAM LOVE <span class="soon-badge">COMING SOON</span></div>
+          <div class="team-desc">Penuh cinta & pesona manis • Segera Hadir</div>
+        </div>
+      </div>
+
+      <!-- TEAM DREAM (BIRU - BINTANG) -->
+      <div class="team-card dream" onclick="pilihTeam('dream')">
+        <div class="team-img-box">
+          <img src="foto/team-dream.png" alt="Team Dream" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+          <span style="display:none;">⭐</span>
+        </div>
+        <div class="team-info">
+          <div class="team-title">TEAM DREAM ⭐</div>
+          <div class="team-desc">12 Member • Keceriaan & Impian Bintang</div>
+        </div>
+      </div>
+
+      <!-- TEAM PASSION (ORANYE - API) -->
+      <div class="team-card passion" onclick="pilihTeam('passion')">
+        <div class="team-img-box">
+          <img src="foto/team-passion.png" alt="Team Passion" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+          <span style="display:none;">🔥</span>
+        </div>
+        <div class="team-info">
+          <div class="team-title">TEAM PASSION 🔥</div>
+          <div class="team-desc">15 Member • Semangat Api Membara</div>
+        </div>
+      </div>
+    </div>
+
+    <p class="disclaimer">Fan-made game non-komersial JKT48.</p>
+  </div>
+
+  <!-- HALAMAN 2: MENU UTAMA MEMBER PER TIM -->
+  <div id="menu-view" class="hidden">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+      <button type="button" class="btn-ghost" onclick="kembaliPilihTeam()" style="padding:5px 10px; font-size:11px;">← Ganti Tim</button>
+      <div class="pill-tag" id="team-badge-header" style="margin-bottom:0;">🔥 TEAM PASSION</div>
+    </div>
+    <div class="header-banner" style="margin-bottom:10px;">
+      <h1 id="team-main-title">SUIKA TEAM PASSION</h1>
     </div>
 
     <div class="nav-tabs">
@@ -173,14 +294,14 @@
     </div>
 
     <div id="tab-play" class="tab-content">
-      <p style="font-size:12px; color:#ffd6cc; text-align:center; margin-bottom:10px;">Pilih Oshi Team Passion untuk memulai tantangan 10 Evolusi!</p>
+      <p style="font-size:12px; color:var(--soft-text); text-align:center; margin-bottom:10px;">Pilih Oshi untuk memulai tantangan 10 Evolusi!</p>
       <div class="member-grid" id="member-grid"></div>
     </div>
 
     <div id="tab-lb" class="tab-content hidden">
       <div class="panel-box">
         <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
-          <span style="font-weight:800; color:var(--fire-gold);">Peringkat Oshi:</span>
+          <span style="font-weight:800; color:var(--accent);">Peringkat Oshi:</span>
           <select id="lb-member-select"></select>
         </div>
         <ul class="lb-list" id="lb-list"></ul>
@@ -189,9 +310,9 @@
 
     <div id="tab-guide" class="tab-content hidden">
       <div class="panel-box">
-        <p style="margin-bottom:8px;"><strong style="color:var(--fire-gold);">1. Gabungkan 10 Evolusi Foto:</strong> Geser dan jatuhkan bola foto member. Dua foto level yang sama akan bergabung ke level berikutnya (Level 1 sampai Level 10).</p>
-        <p style="margin-bottom:8px;"><strong style="color:var(--fire-gold);">2. Status CLEAR dan Ledakan Level 10:</strong> Mencapai <strong>Level 10</strong> otomatis membuka status <strong>🏆 CLEAR</strong>! Jika 2 bola Level 10 bertemu, keduanya meledak (+2.000 poin) dan permainan lanjut terus untuk mengejar rekor.</p>
-        <p><strong style="color:var(--fire-gold);">3. Hadiah dan Top 10:</strong> Dapatkan gelar Oshi eksklusif dan simpan skormu ke Top 10 Leaderboard member pilihanmu.</p>
+        <p style="margin-bottom:8px;"><strong style="color:var(--accent);">1. Gabungkan 10 Evolusi Foto:</strong> Geser dan jatuhkan bola foto member. Dua foto level yang sama akan bergabung ke level berikutnya (Level 1 sampai Level 10).</p>
+        <p style="margin-bottom:8px;"><strong style="color:var(--accent);">2. Status CLEAR dan Ledakan Level 10:</strong> Mencapai <strong>Level 10</strong> otomatis membuka status <strong>🏆 CLEAR</strong>! Jika 2 bola Level 10 bertemu, keduanya meledak (+2.000 poin) dan permainan lanjut terus untuk mengejar rekor.</p>
+        <p><strong style="color:var(--accent);">3. Hadiah dan Top 10:</strong> Dapatkan gelar Oshi eksklusif dan simpan skormu ke Top 10 Leaderboard online!</p>
       </div>
     </div>
 
@@ -199,22 +320,23 @@
       <div class="panel-box">
         <div class="setting-row">
           <span>🔊 Efek Suara Arcade</span>
-          <input type="checkbox" id="opt-sfx" checked style="width:18px; height:18px; accent-color:var(--fire-orange);">
+          <input type="checkbox" id="opt-sfx" checked style="width:18px; height:18px; accent-color:var(--secondary);">
         </div>
         <div class="setting-row">
           <span>🎯 Garis Bidik Jatuh</span>
-          <input type="checkbox" id="opt-guide" checked style="width:18px; height:18px; accent-color:var(--fire-orange);">
+          <input type="checkbox" id="opt-guide" checked style="width:18px; height:18px; accent-color:var(--secondary);">
         </div>
       </div>
     </div>
 
-    <p class="disclaimer">Fan-made game non-komersial Team Passion JKT48.</p>
+    <p class="disclaimer">Fan-made game non-komersial JKT48.</p>
   </div>
 
+  <!-- HALAMAN 3: LAYAR GAMEPLAY -->
   <div id="game-view" class="hidden">
     <div class="game-top">
       <button type="button" class="btn-ghost" id="btn-back-menu">← Menu</button>
-      <div class="stat-chip" id="hud-member" style="color:var(--fire-gold);">FENI</div>
+      <div class="stat-chip" id="hud-member" style="color:var(--accent);">FENI</div>
       <div class="stat-chip">SKOR: <span id="hud-score">0</span></div>
       <div class="stat-chip" style="display:flex; align-items:center; gap:5px;">
         <span>NEXT:</span>
@@ -226,15 +348,15 @@
       <span class="clear-status">🏆 STATUS: CLEAR! LANJUTKAN UNTUK KEJAR REKOR!</span>
     </div>
 
-    <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; background:rgba(0,0,0,0.45); border:1px solid rgba(255,107,0,0.35); border-radius:12px; padding:6px 10px; margin-bottom:8px;">
+    <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; background:rgba(0,0,0,0.45); border:1px solid var(--border-glow); border-radius:12px; padding:6px 10px; margin-bottom:8px;">
       <div style="display:flex; align-items:center; gap:5px;">
         <button type="button" class="btn-ghost" id="btn-toggle-bgm" onclick="toggleBGM()" style="padding:4px 8px; font-size:11px;">🎵 ON</button>
         <button type="button" class="btn-ghost" id="btn-next-bgm" onclick="nextBGM()" style="padding:4px 8px; font-size:11px;">⏭️ Next</button>
       </div>
-      <div id="bgm-title" style="font-size:10px; color:#ffd6cc; font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:115px;">Track 1</div>
+      <div id="bgm-title" style="font-size:10px; color:var(--soft-text); font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:115px;">Setlist JKT48</div>
       <div style="display:flex; align-items:center; gap:4px;">
         <span style="font-size:12px;">🔉</span>
-        <input type="range" id="bgm-volume" min="0" max="100" value="50" oninput="ubahVolumeBGM(this.value)" style="width:65px; accent-color:var(--fire-orange); cursor:pointer;">
+        <input type="range" id="bgm-volume" min="0" max="100" value="50" oninput="ubahVolumeBGM(this.value)" style="width:65px; accent-color:var(--secondary); cursor:pointer;">
       </div>
     </div>
 
@@ -243,29 +365,64 @@
     </div>
 
     <div class="evo-strip" id="evo-strip"></div>
-      <audio id="bgm-player" preload="auto"></audio>
   </div>
 </div>
 
+<!-- MODAL SELESAI & SUBMIT LEADERBOARD -->
 <div id="gameover-modal" class="modal-overlay hidden">
   <div class="modal-card">
     <div class="pill-tag" id="modal-status-tag">GAME OVER</div>
-    <h2 id="modal-member-title" style="font-size:20px; color:var(--fire-gold); margin-bottom:4px;">Suika Feni</h2>
+    <h2 id="modal-member-title" style="font-size:20px; color:var(--accent); margin-bottom:4px;">Suika Feni</h2>
     <div id="modal-final-score" style="font-size:42px; font-weight:900; line-height:1.1; margin:6px 0;">0</div>
-    <div id="modal-reward-badge" style="background:rgba(255,107,0,0.2); border:1px solid var(--fire-orange); border-radius:10px; padding:7px; font-size:12px; font-weight:800; color:#ffd6cc; margin-bottom:12px;">
-      🎁 Hadiah Gelar: Penonton Setia
+    <div id="modal-reward-badge" style="background:rgba(255,255,255,0.08); border:1px solid var(--border-glow); border-radius:10px; padding:7px; font-size:12px; font-weight:800; color:var(--soft-text); margin-bottom:12px;">
+      🎁 Hadiah Gelar: Percikan Baru
     </div>
     <input type="text" id="submit-player-name" placeholder="Tulis namamu untuk Top 10..." maxlength="16" style="width:100%; margin-bottom:10px; text-align:center;">
     <button type="button" class="btn-fire" id="btn-submit-score" style="margin-bottom:8px;">SIMPAN KE TOP 10 LEADERBOARD 🏆</button>
     <button type="button" class="btn-ghost" id="btn-play-again" onclick="ulangMainMember()" style="width:100%;">Main Ulang Member Ini 🔄</button>
   </div>
 </div>
+
 <script>
-var MEMBERS = [
-  "Feni", "Christy", "Muthe", "Jessi", "Oniel",
-  "Lulu", "Kathrina", "Raisha", "Danella", "Daisy",
-  "Erine", "Aralie", "Levi", "Kimmy", "Ribka"
-];
+// GANTI DENGAN URL FIREBASE REALTIME DATABASE KAMU
+var FIREBASE_URL = "https://suika-passion-default-rtdb.asia-southeast1.firebasedatabase.app";
+
+var TEAMS = {
+  love: {
+    nama: "TEAM LOVE",
+    ikon: "💖",
+    themeClass: "theme-love",
+    folderPrefix: "foto/love/",
+    strokeMain: "#ff75b5",
+    strokeTop: "#ffe066",
+    members: []
+  },
+  dream: {
+    nama: "TEAM DREAM",
+    ikon: "⭐",
+    themeClass: "theme-dream",
+    folderPrefix: "foto/dream/",
+    strokeMain: "#00c6ff",
+    strokeTop: "#ffd166",
+    members: [
+      "Delynn", "Olla", "Freya", "Ella", "Gita", "Greesel",
+      "Eli", "Lyn", "Marsha", "Nachia", "Oline", "Nala"
+    ]
+  },
+  passion: {
+    nama: "TEAM PASSION",
+    ikon: "🔥",
+    themeClass: "theme-passion",
+    folderPrefix: "foto/",
+    strokeMain: "#ff6b00",
+    strokeTop: "#ffb703",
+    members: [
+      "Feni", "Christy", "Muthe", "Jessi", "Oniel",
+      "Lulu", "Kathrina", "Raisha", "Danella", "Daisy",
+      "Erine", "Aralie", "Levi", "Kimmy", "Ribka"
+    ]
+  }
+};
 
 var LEVELS = [
   { lv: 1, r: 19, pts: 10, color: "#ff9f1c" },
@@ -273,28 +430,27 @@ var LEVELS = [
   { lv: 3, r: 32, pts: 50, color: "#ff5400" },
   { lv: 4, r: 39, pts: 90, color: "#ff2a2a" },
   { lv: 5, r: 47, pts: 150, color: "#e01e37" },
-  { lv: 6, r: 56, pts: 240, color: "#c71f37" },
-  { lv: 7, r: 66, pts: 360, color: "#da1e37" },
+  { lv: 6, r: 56, pts: 240, color: "#0096c7" },
+  { lv: 7, r: 66, pts: 360, color: "#0077b6" },
   { lv: 8, r: 76, pts: 520, color: "#ff4d00" },
   { lv: 9, r: 87, pts: 750, color: "#ff9e00" },
   { lv: 10, r: 99, pts: 1200, color: "#ffd000" }
 ];
 
+var currentTeamKey = "passion";
 var currentMember = "Feni";
-var FIREBASE_URL = "https://suika-passion-default-rtdb.asia-southeast1.firebasedatabase.app";
-var photoExt = "png";
 var sfxEnabled = true;
 var guideEnabled = true;
-var levelImages = new Array();
+var levelImages = [];
 
 var canvas = document.getElementById("suika-canvas");
 var ctx = canvas.getContext("2d");
 var DANGER_Y = 108;
-var dropCountdown = 240;
+var dropCountdown = 220;
 
-var balls = new Array();
-var particles = new Array();
-var floatingTexts = new Array();
+var balls = [];
+var particles = [];
+var floatingTexts = [];
 var score = 0;
 var isClear = false;
 var isGameOver = false;
@@ -305,6 +461,28 @@ var canDrop = true;
 var dangerTimer = 0;
 var animFrameId = null;
 var audioCtx = null;
+
+function pilihTeam(teamKey) {
+  currentTeamKey = teamKey;
+  var team = TEAMS[teamKey];
+  document.body.className = team.themeClass;
+  document.getElementById("team-badge-header").textContent = team.ikon + " " + team.nama;
+  document.getElementById("team-main-title").textContent = "SUIKA " + team.nama;
+
+  document.getElementById("team-select-view").classList.add("hidden");
+  document.getElementById("menu-view").classList.remove("hidden");
+  document.querySelector('[data-tab="tab-play"]').click();
+  renderMemberMenu();
+}
+
+function kembaliPilihTeam() {
+  document.getElementById("menu-view").classList.add("hidden");
+  document.getElementById("team-select-view").classList.remove("hidden");
+}
+
+function getMemberBasePath(memberName) {
+  return TEAMS[currentTeamKey].folderPrefix + memberName.toLowerCase() + "/";
+}
 
 function playTone(freq, type, dur) {
   if (!sfxEnabled) return;
@@ -346,12 +524,13 @@ function renderMemberMenu() {
   var grid = document.getElementById("member-grid");
   var select = document.getElementById("lb-member-select");
   var data = getStorageData();
+  var team = TEAMS[currentTeamKey];
   grid.innerHTML = "";
   select.innerHTML = "";
 
-  MEMBERS.forEach(function(name) {
-    var slug = name.toLowerCase();
-    var memberLb = data.lb[name] || new Array();
+  team.members.forEach(function(name) {
+    var basePath = getMemberBasePath(name);
+    var memberLb = data.lb[name] || [];
     var best = memberLb.length > 0 ? memberLb[0].score : 0;
     var cleared = !!data.cleared[name];
 
@@ -369,7 +548,7 @@ function renderMemberMenu() {
     wrap.className = "avatar-wrap";
 
     var img = document.createElement("img");
-    img.src = "foto/" + slug + "/avatar.jpeg";
+    img.src = basePath + "avatar.jpeg";
     img.alt = name;
 
     var fb = document.createElement("div");
@@ -378,8 +557,14 @@ function renderMemberMenu() {
     fb.textContent = name.slice(0, 2).toUpperCase();
 
     img.onerror = function() {
-      img.style.display = "none";
-      fb.style.display = "flex";
+      if (img.src.indexOf("avatar.jpeg") !== -1) {
+        img.src = basePath + "avatar.jpg";
+      } else if (img.src.indexOf("avatar.jpg") !== -1) {
+        img.src = basePath + "avatar.png";
+      } else {
+        img.style.display = "none";
+        fb.style.display = "flex";
+      }
     };
 
     wrap.appendChild(img);
@@ -396,9 +581,7 @@ function renderMemberMenu() {
     mBest.textContent = "Best: " + best;
     card.appendChild(mBest);
 
-    card.addEventListener("click", function() {
-      startMemberGame(name);
-    });
+    card.addEventListener("click", function() { startMemberGame(name); });
     grid.appendChild(card);
 
     var opt = document.createElement("option");
@@ -407,27 +590,33 @@ function renderMemberMenu() {
     select.appendChild(opt);
   });
 
-  renderLeaderboard(select.value || "Feni");
+  if (team.members.length > 0) {
+    renderLeaderboard(select.value || team.members[0]);
+  }
 }
 
 function renderLeaderboard(memberName) {
   var list = document.getElementById("lb-list");
-  list.innerHTML = '<li class="lb-item" style="justify-content:center; color:#ffd6cc;">⏳ Memuat peringkat online...</li>';
+  list.innerHTML = '<li class="lb-item" style="justify-content:center; color:var(--soft-text);">⏳ Memuat peringkat online...</li>';
 
-  fetch(FIREBASE_URL + "/leaderboard/" + encodeURIComponent(memberName) + ".json")
+  var cleanUrl = FIREBASE_URL.replace(/\/+$/, "");
+  fetch(cleanUrl + "/leaderboard/" + encodeURIComponent(memberName) + ".json")
     .then(function(res) { return res.json(); })
     .then(function(rawData) {
       list.innerHTML = "";
       var entries = [];
-      if (rawData) {
+      if (rawData && typeof rawData === "object" && !rawData.error) {
         Object.keys(rawData).forEach(function(key) {
-          entries.push(rawData[key]);
+          var item = rawData[key];
+          if (item && typeof item.name === "string" && typeof item.score === "number") {
+            entries.push(item);
+          }
         });
       }
       entries.sort(function(a, b) { return b.score - a.score; });
 
       if (entries.length === 0) {
-        list.innerHTML = '<li class="lb-item" style="justify-content:center; color:#ffd6cc;">Belum ada skor online untuk ' + memberName + '. Jadilah peringkat #1!</li>';
+        list.innerHTML = '<li class="lb-item" style="justify-content:center; color:var(--soft-text);">Belum ada skor online untuk ' + memberName + '. Jadilah peringkat #1!</li>';
         return;
       }
 
@@ -438,7 +627,7 @@ function renderLeaderboard(memberName) {
         var leftSpan = document.createElement("span");
         leftSpan.textContent = medal + " " + item.name + (item.clear ? " 🏆" : "");
         var rightStrong = document.createElement("strong");
-        rightStrong.style.color = "var(--fire-gold)";
+        rightStrong.style.color = "var(--accent)";
         rightStrong.textContent = item.score;
         li.appendChild(leftSpan);
         li.appendChild(rightStrong);
@@ -446,12 +635,12 @@ function renderLeaderboard(memberName) {
       });
     })
     .catch(function() {
-      list.innerHTML = '<li class="lb-item" style="justify-content:center; color:#ff9999;">Gagal memuat leaderboard online. Cek koneksi internet.</li>';
+      list.innerHTML = '<li class="lb-item" style="justify-content:center; color:#ff9999;">Gagal memuat leaderboard online.</li>';
     });
 }
 
 function preloadMemberPhotos(memberName) {
-  var slug = memberName.toLowerCase();
+  var basePath = getMemberBasePath(memberName);
   levelImages = [];
   var strip = document.getElementById("evo-strip");
   strip.innerHTML = "";
@@ -459,7 +648,11 @@ function preloadMemberPhotos(memberName) {
   for (var i = 1; i <= 10; i++) {
     (function(levelNum) {
       var img = new Image();
-      img.src = "foto/" + slug + "/" + levelNum + ".jpg";
+      img.src = basePath + levelNum + ".jpg";
+      img.onerror = function() {
+        if (img.src.indexOf(".jpg") !== -1) img.src = basePath + levelNum + ".jpeg";
+        else if (img.src.indexOf(".jpeg") !== -1) img.src = basePath + levelNum + ".png";
+      };
       levelImages.push(img);
 
       var dot = document.createElement("div");
@@ -467,13 +660,11 @@ function preloadMemberPhotos(memberName) {
       dot.style.background = LEVELS[levelNum - 1].color;
 
       var thumb = document.createElement("img");
-      thumb.src = "foto/" + slug + "/" + levelNum + ".jpg";
+      thumb.src = basePath + levelNum + ".jpg";
       thumb.onerror = function() {
-        if (thumb.src.indexOf(".jpg") !== -1) {
-          thumb.src = "foto/" + slug + "/" + levelNum + ".jpeg";
-        } else if (thumb.src.indexOf(".jpeg") !== -1) {
-          thumb.src = "foto/" + slug + "/" + levelNum + ".png";
-        } else {
+        if (thumb.src.indexOf(".jpg") !== -1) thumb.src = basePath + levelNum + ".jpeg";
+        else if (thumb.src.indexOf(".jpeg") !== -1) thumb.src = basePath + levelNum + ".png";
+        else {
           thumb.style.display = "none";
           dot.textContent = levelNum;
         }
@@ -485,24 +676,30 @@ function preloadMemberPhotos(memberName) {
 }
 
 function updateNextPreview() {
+currentTrackIdx = Math.floor(Math.random() * getActivePlaylist().length);
+mulaiMusikLatar();
   var prev = document.getElementById("next-preview");
-  var slug = currentMember.toLowerCase();
+  var basePath = getMemberBasePath(currentMember);
   var lvNum = nextDropLv + 1;
   prev.innerHTML = "";
   prev.style.background = LEVELS[nextDropLv].color;
   var img = document.createElement("img");
-  img.src = "foto/" + slug + "/" + lvNum + ".jpg";
+  img.src = basePath + lvNum + ".jpg";
   img.style.width = "100%";
   img.style.height = "100%";
   img.style.objectFit = "cover";
-  img.onerror = function() { img.style.display = "none"; };
+  img.onerror = function() {
+    if (img.src.indexOf(".jpg") !== -1) img.src = basePath + lvNum + ".jpeg";
+    else img.style.display = "none";
+  };
   prev.appendChild(img);
 }
+
 function startMemberGame(memberName) {
   currentMember = memberName;
-  balls = new Array();
-  particles = new Array();
-  floatingTexts = new Array();
+  balls = [];
+  particles = [];
+  floatingTexts = [];
   score = 0;
   isClear = false;
   isGameOver = false;
@@ -522,9 +719,10 @@ function startMemberGame(memberName) {
 
   preloadMemberPhotos(memberName);
   updateNextPreview();
-currentTrackIdx = Math.floor(Math.random() * PLAYLIST_LAGU.length);
+preloadMemberPhotos(memberName);
+updateNextPreview();
+currentTrackIdx = Math.floor(Math.random() * getActivePlaylist().length);
 mulaiMusikLatar();
-
 
   if (animFrameId) cancelAnimationFrame(animFrameId);
   gameLoop();
@@ -618,9 +816,9 @@ function updatePhysics() {
 
             if (a.lv === 9) {
               score += 2000;
-              spawnParticles(mx, my, "#ffb703", 36);
-              spawnParticles(mx, my, "#ff1e27", 28);
-              addFloatingText(mx, my, "💥 +2000 ULTIMATE!", "#ffb703");
+              spawnParticles(mx, my, "#ffd166", 36);
+              spawnParticles(mx, my, TEAMS[currentTeamKey].strokeMain, 28);
+              addFloatingText(mx, my, "💥 +2000 ULTIMATE!", "#ffd166");
               playTone(880, "triangle", 0.45);
             } else {
               var nextLv = a.lv + 1;
@@ -630,14 +828,14 @@ function updatePhysics() {
                 x: mx, y: my, vx: 0, vy: -1.2,
                 lv: nextLv, r: LEVELS[nextLv].r, scale: 1.28, merged: false
               });
-              spawnParticles(mx, my, LEVELS[nextLv].color, 16);
+              spawnParticles(mx, my, TEAMS[currentTeamKey].strokeMain, 16);
               addFloatingText(mx, my, "+" + gain, "#fff");
               playTone(400 + nextLv * 55, "triangle", 0.18);
 
               if (nextLv === 9 && !isClear) {
                 isClear = true;
                 document.getElementById("clear-banner").classList.remove("hidden");
-                addFloatingText(canvas.width / 2, 180, "🏆 CLEAR! LEVEL 10!", "#ffb703");
+                addFloatingText(canvas.width / 2, 180, "🏆 CLEAR! LEVEL 10!", "#ffd166");
               }
             }
             document.getElementById("hud-score").textContent = score;
@@ -687,6 +885,7 @@ function drawBall(x, y, r, lvIdx, scale) {
   var drawR = r * scale;
   var info = LEVELS[lvIdx];
   var img = levelImages[lvIdx];
+  var team = TEAMS[currentTeamKey];
 
   ctx.save();
   ctx.beginPath();
@@ -717,16 +916,17 @@ function drawBall(x, y, r, lvIdx, scale) {
   ctx.beginPath();
   ctx.arc(x, y, drawR, 0, Math.PI * 2);
   ctx.lineWidth = lvIdx >= 8 ? 3.5 : 2;
-  ctx.strokeStyle = lvIdx === 9 ? "#ffb703" : "#ff6b00";
+  ctx.strokeStyle = lvIdx === 9 ? team.strokeTop : team.strokeMain;
   ctx.stroke();
 }
 
 function gameLoop() {
   ctx.clearRect(0, 0, canvas.width, canvas.height);
+  var team = TEAMS[currentTeamKey];
 
   ctx.save();
   ctx.setLineDash([6, 6]);
-  ctx.strokeStyle = dangerTimer > 0 ? "#ff1e27" : "rgba(255, 107, 0, 0.5)";
+  ctx.strokeStyle = dangerTimer > 0 ? "#ff1e27" : team.strokeMain;
   ctx.lineWidth = 2;
   ctx.beginPath();
   ctx.moveTo(0, DANGER_Y);
@@ -736,16 +936,14 @@ function gameLoop() {
 
   if (canDrop && !isGameOver) {
     dropCountdown--;
-    if (dropCountdown <= 0) {
-      dropBall();
-    }
+    if (dropCountdown <= 0) dropBall();
 
     var r = LEVELS[currentDropLv].r;
     var clampedX = Math.max(r + 6, Math.min(canvas.width - r - 6, dropX));
     if (guideEnabled) {
       ctx.save();
       ctx.setLineDash([4, 6]);
-      ctx.strokeStyle = "rgba(255, 183, 3, 0.35)";
+      ctx.strokeStyle = "rgba(255, 255, 255, 0.25)";
       ctx.beginPath();
       ctx.moveTo(clampedX, DANGER_Y);
       ctx.lineTo(clampedX, canvas.height);
@@ -754,9 +952,8 @@ function gameLoop() {
     }
     drawBall(clampedX, DANGER_Y - 22, r, currentDropLv, 1);
 
-    // Indikator waktu jatuh otomatis di pojok kiri atas kotak
     var secLeft = Math.ceil(dropCountdown / 60);
-    ctx.fillStyle = secLeft <= 1 ? "#ff1e27" : "#ffb703";
+    ctx.fillStyle = secLeft <= 1 ? "#ff1e27" : team.strokeTop;
     ctx.font = "900 12px sans-serif";
     ctx.textAlign = "left";
     ctx.fillText("⏱️ " + secLeft + "d", 10, 20);
@@ -801,25 +998,29 @@ function gameLoop() {
 function triggerGameOver() {
   isGameOver = true;
   playTone(150, "sawtooth", 0.4);
+  var team = TEAMS[currentTeamKey];
   document.getElementById("gameover-modal").classList.remove("hidden");
-  var savedName = localStorage.getItem("suika_saved_player_name") || "";
-  document.getElementById("submit-player-name").value = savedName;
-  document.getElementById("modal-status-tag").textContent = isClear ? "🏆 STAGE CLEAR • SELESAI" : "🔥 PERMAINAN BERAKHIR";
+  document.getElementById("submit-player-name").value = localStorage.getItem("suika_saved_player_name") || "";
+  document.getElementById("modal-status-tag").textContent = isClear ? "🏆 STAGE CLEAR • SELESAI" : team.ikon + " PERMAINAN BERAKHIR";
   document.getElementById("modal-member-title").textContent = "Suika " + currentMember;
   document.getElementById("modal-final-score").textContent = score;
 
   var gelar = "Percikan Baru ✨";
   if (score >= 4000) gelar = "👑 Top Global Oshi " + currentMember;
-  else if (isClear) gelar = "🔥 100% Oshi Sejati " + currentMember;
-  else if (score >= 1200) gelar = "🧡 Wota Garis Keras " + currentMember;
+  else if (isClear) gelar = team.ikon + " 100% Oshi Sejati " + currentMember;
+  else if (score >= 1200) gelar = "💫 Wota Garis Keras " + currentMember;
   document.getElementById("modal-reward-badge").textContent = "🎁 Hadiah Gelar: " + gelar;
+}
+
+function ulangMainMember() {
+  document.getElementById("gameover-modal").classList.add("hidden");
+  startMemberGame(currentMember);
 }
 
 function updatePointerX(clientX) {
   var rect = canvas.getBoundingClientRect();
   dropX = ((clientX - rect.left) / rect.width) * canvas.width;
 }
-
 canvas.addEventListener("mousemove", function(e) { updatePointerX(e.clientX); });
 canvas.addEventListener("click", function(e) { updatePointerX(e.clientX); dropBall(); });
 canvas.addEventListener("touchmove", function(e) {
@@ -840,15 +1041,14 @@ document.querySelectorAll(".tab-btn").forEach(function(btn) {
   });
 });
 
-document.getElementById("lb-member-select").addEventListener("change", function() {
-  renderLeaderboard(this.value);
-});
+document.getElementById("lb-member-select").addEventListener("change", function() { renderLeaderboard(this.value); });
 document.getElementById("opt-sfx").addEventListener("change", function() { sfxEnabled = this.checked; });
 document.getElementById("opt-guide").addEventListener("change", function() { guideEnabled = this.checked; });
 
 document.getElementById("btn-back-menu").addEventListener("click", function() {
   isGameOver = true;
   if (animFrameId) cancelAnimationFrame(animFrameId);
+  bgmEl.pause();
   document.getElementById("game-view").classList.add("hidden");
   document.getElementById("menu-view").classList.remove("hidden");
   renderMemberMenu();
@@ -858,9 +1058,7 @@ document.getElementById("btn-submit-score").addEventListener("click", function()
   var btn = this;
   var playerName = document.getElementById("submit-player-name").value.trim() || "Fans " + currentMember;
   localStorage.setItem("suika_saved_player_name", playerName);
-
-  var userKey = playerName.toLowerCase().replace(/[^a-z0-9]/g, "_");
-  if (!userKey) userKey = "player_anon";
+  var userKey = playerName.toLowerCase().replace(/[^a-z0-9]/g, "_") || "player_anon";
 
   btn.disabled = true;
   btn.textContent = "⏳ MENYIMPAN REKOR...";
@@ -873,21 +1071,14 @@ document.getElementById("btn-submit-score").addEventListener("click", function()
     .then(function(existing) {
       var bestScore = Number(score);
       var bestClear = Boolean(isClear);
-
       if (existing && typeof existing.score === "number") {
         if (existing.score > bestScore) bestScore = existing.score;
         if (existing.clear) bestClear = true;
       }
-
       return fetch(recordUrl, {
         method: "PUT",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          name: playerName,
-          score: bestScore,
-          clear: bestClear,
-          time: Date.now()
-        })
+        body: JSON.stringify({ name: playerName, score: bestScore, clear: bestClear, time: Date.now() })
       });
     })
     .then(function(res) { return res.json(); })
@@ -895,10 +1086,9 @@ document.getElementById("btn-submit-score").addEventListener("click", function()
       btn.disabled = false;
       btn.textContent = "SIMPAN KE TOP 10 LEADERBOARD 🏆";
       if (!result || result.error) {
-        alert("Gagal menyimpan ke Firebase: " + (result && result.error ? result.error : "Periksa Rules Firebase"));
+        alert("Gagal menyimpan ke Firebase!");
         return;
       }
-
       var data = getStorageData();
       if (!data.lb[currentMember]) data.lb[currentMember] = [];
       data.lb[currentMember] = data.lb[currentMember].filter(function(item) {
@@ -921,61 +1111,110 @@ document.getElementById("btn-submit-score").addEventListener("click", function()
     .catch(function() {
       btn.disabled = false;
       btn.textContent = "SIMPAN KE TOP 10 LEADERBOARD 🏆";
-      alert("Gagal mengirim skor ke server online, cek koneksi internet!");
+      alert("Gagal mengirim skor, cek koneksi internet!");
     });
 });
 
-document.getElementById("btn-play-again").addEventListener("click", function() {
-  document.getElementById("gameover-modal").classList.add("hidden");
-  startMemberGame(currentMember);
-});
-
-function ulangMainMember() {
-  document.getElementById("gameover-modal").classList.add("hidden");
-  startMemberGame(currentMember);
+function catatPengunjung() {
+  if (!FIREBASE_URL) return;
+  var cleanUrl = FIREBASE_URL.replace(/\/+$/, "");
+  var visitUrl = cleanUrl + "/statistik/total_kunjungan.json";
+  fetch(visitUrl)
+    .then(function(res) { return res.json(); })
+    .then(function(jumlahLama) {
+      var jumlahBaru = (typeof jumlahLama === "number" ? jumlahLama : 0) + 1;
+      fetch(visitUrl, {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(jumlahBaru)
+      });
+    })
+    .catch(function() {});
 }
 
-var PLAYLIST_LAGU = [
-  { judul: "1. Dekat Namun Jauh", file: "musik/lagu1.mp3" },
-  { judul: "2. Cinta Tak Berbalas Finally", file: "musik/lagu2.mp3" },
-  { judul: "3. Keringat Itu Tidak Berbohong", file: "musik/lagu3.mp3" },
-  { judul: "4. Langit Biru Cinta Searah", file: "musik/lagu4.mp3" },
-  { judul: "5. End Roll", file: "musik/lagu5.mp3" },
-  { judul: "6. Si Bintang Jatuh yang Egois", file: "musik/lagu6.mp3" },
-];
+var PLAYLIST_PER_TEAM = {
+  love: [
+    { judul: "1. Lagu Team Love 1", file: "musik/love/lagu1.mp3" }
+  ],
+  dream: [
+    { judul: "1. Wasshoi J! (Wakaka People)", file: "musik/dream/lagu1.mp3" },
+    { judul: "2. Sekarang Para-Para", file: "musik/dream/lagu2.mp3" },
+    { judul: "3. Angin Musim Semi Pertama", file: "musik/dream/lagu3.mp3" },
+    { judul: "4. Tak Ingin Jadi Orang Hebat", file: "musik/dream/lagu4.mp3" },
+    { judul: "5. Bird", file: "musik/dream/lagu5.mp3" },
+    { judul: "6. Pulang Kampung", file: "musik/dream/lagu6.mp3" },
+    { judul: "7. Dua Orang yang Terlarang", file: "musik/dream/lagu7.mp3" },
+    { judul: "8. Berandalan di Surga", file: "musik/dream/lagu8.mp3" },
+    { judul: "9. Kenyataan yang Telah Ternoda", file: "musik/dream/lagu9.mp3" },
+    { judul: "10. Garis Pergantian Hari Cinta", file: "musik/dream/lagu10.mp3" },
+    { judul: "11. Kebenaran Tinju Ini", file: "musik/dream/lagu11.mp3" },
+    { judul: "12. Rasa Sayang yang Dulu Aku Remehkan", file: "musik/dream/lagu12.mp3" },
+    { judul: "13. Flying High", file: "musik/dream/lagu13.mp3" },
+    { judul: "14. Team Dream Oshi", file: "musik/dream/lagu14.mp3" },
+    { judul: "15. Adrenalin Masa Puber", file: "musik/dream/lagu15.mp3" },
+    { judul: "16. Ingin Meraih Puncak", file: "musik/dream/lagu16.mp3" }
+  ],
+  passion: [
+    { judul: "1. Dekat Namun Jauh", file: "musik/lagu1.mp3" },
+    { judul: "2. Cinta Tak Berbalas Finally", file: "musik/lagu2.mp3" },
+    { judul: "3. Keringat Itu Tidak Berbohong", file: "musik/lagu3.mp3" },
+    { judul: "4. Langit Biru Cinta Searah", file: "musik/lagu4.mp3" },
+    { judul: "5. End Roll", file: "musik/lagu5.mp3" },
+    { judul: "6. Si Bintang Jatuh yang Egois", file: "musik/lagu6.mp3" },
+    { judul: "7. Arashi no Yoru ni wa", file: "musik/lagu7.mp3" },
+    { judul: "8. Musim Panas yang Kacau", file: "musik/lagu8.mp3" },
+    { judul: "9. Tsuki no Katachi", file: "musik/lagu9.mp3" },
+    { judul: "10. Kaiyuugyou no Capacity", file: "musik/lagu10.mp3" },
+    { judul: "11. Fan Letter", file: "musik/lagu11.mp3" },
+    { judul: "12. Magic Hour", file: "musik/lagu12.mp3" },
+    { judul: "13. Beloklah ke Kanan", file: "musik/lagu13.mp3" },
+    { judul: "14. Cinta Pertama Butterfly", file: "musik/lagu14.mp3" },
+    { judul: "15. Pareo adalah Emerald", file: "musik/lagu15.mp3" }
+  ]
+};
+
 var currentTrackIdx = 0;
 var bgmEnabled = true;
 
-function mulaiMusikLatar() {
-  var player = document.getElementById("bgm-player");
-  var titleEl = document.getElementById("bgm-title");
-  var track = PLAYLIST_LAGU[currentTrackIdx];
-  if (titleEl && track) titleEl.textContent = track.judul;
-  if (!bgmEnabled || !player || !track) return;
+var bgmEl = document.createElement("audio");
+bgmEl.id = "bgm-player";
+bgmEl.preload = "auto";
+document.body.appendChild(bgmEl);
 
-  if (!player.src || player.src.indexOf(track.file) === -1) {
-    player.src = track.file;
+function getActivePlaylist() {
+  return PLAYLIST_PER_TEAM[currentTeamKey] || PLAYLIST_PER_TEAM.passion;
+}
+
+function mulaiMusikLatar() {
+  var list = getActivePlaylist();
+  var titleEl = document.getElementById("bgm-title");
+  var track = list[currentTrackIdx] || list[0];
+  if (titleEl && track) titleEl.textContent = track.judul;
+  if (!bgmEnabled || !track) return;
+
+  if (!bgmEl.src || bgmEl.src.indexOf(track.file) === -1) {
+    bgmEl.src = track.file;
   }
   var volSlider = document.getElementById("bgm-volume");
-  player.volume = volSlider ? (volSlider.value / 100) : 0.5;
-  player.play().catch(function() {});
+  bgmEl.volume = volSlider ? (volSlider.value / 100) : 0.5;
+  bgmEl.play().catch(function() {});
 }
 
 function toggleBGM() {
-  var player = document.getElementById("bgm-player");
   var btn = document.getElementById("btn-toggle-bgm");
   bgmEnabled = !bgmEnabled;
   if (bgmEnabled) {
-    btn.textContent = "🎵 ON";
+    if (btn) btn.textContent = "🎵 ON";
     mulaiMusikLatar();
   } else {
-    btn.textContent = "🔇 OFF";
-    if (player) player.pause();
+    if (btn) btn.textContent = "🔇 OFF";
+    bgmEl.pause();
   }
 }
 
 function nextBGM() {
-  currentTrackIdx = (currentTrackIdx + 1) % PLAYLIST_LAGU.length;
+  var list = getActivePlaylist();
+  currentTrackIdx = (currentTrackIdx + 1) % list.length;
   bgmEnabled = true;
   var btn = document.getElementById("btn-toggle-bgm");
   if (btn) btn.textContent = "🎵 ON";
@@ -983,22 +1222,10 @@ function nextBGM() {
 }
 
 function ubahVolumeBGM(val) {
-  var player = document.getElementById("bgm-player");
-  if (player) player.volume = val / 100;
+  bgmEl.volume = val / 100;
 }
 
-var bgmEl = document.getElementById("bgm-player");
-if (!bgmEl) {
-  bgmEl = document.createElement("audio");
-  bgmEl.id = "bgm-player";
-  bgmEl.preload = "auto";
-  document.body.appendChild(bgmEl);
-}
-
-bgmEl.addEventListener("ended", function() {
-  nextBGM();
-});
-
+bgmEl.addEventListener("ended", function() { nextBGM(); });
 bgmEl.addEventListener("error", function() {
   if (currentTrackIdx !== 0) {
     currentTrackIdx = 0;
@@ -1006,7 +1233,7 @@ bgmEl.addEventListener("error", function() {
   }
 });
 
-renderMemberMenu();
+catatPengunjung();
 </script>
 </body>
 </html>
